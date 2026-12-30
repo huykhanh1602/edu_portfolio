@@ -1,181 +1,211 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #09090b;
-  --color-surface: #111116;
-  --color-surface-elevated: #18181b;
-  --color-border: #27272a;
-  --color-accent: #7aa2f7;
-  --color-accent-green: #9ece6a;
-  --color-foreground: #e4e4e7;
-  --color-muted: #a1a1aa;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+    /* Tokyo Night EdTech tokens — see DESIGN.md */
+    --color-canvas: #0b0d14;
+    --color-surface: #131622;
+    --color-surface-hover: #1a1f30;
+    --color-hairline: #23293e;
+    --color-accent: #7aa2f7;
+    --color-mint: #9ece6a;
+    --color-violet: #bb9af7;
+    --color-ink: #e4e8f5;
+    --color-ink-muted: #94a0bd;
+
+    --font-sans: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  color-scheme: dark;
-  --bg-main: #09090b;
-  --bg-surface: #111116;
-  --bg-surface-elevated: #18181b;
-  --border-subtle: #27272a;
-  --tokyo-blue: #7aa2f7;
-  --tokyo-green: #9ece6a;
-  --text-primary: #e4e4e7;
-  --text-secondary: #a1a1aa;
+    color-scheme: dark;
 }
 
 html,
 body {
-  background-color: var(--bg-main);
-  color: var(--text-primary);
-  scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
 }
 
 body {
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom subtle scrollbar */
+::selection {
+    background-color: color-mix(in oklab, var(--color-accent) 30%, transparent);
+    color: var(--color-ink);
+}
+
+/* Kicker / label helper used across sections */
+.kicker {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+/* Subtle scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+    width: 8px;
+    height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #09090b;
+    background: var(--color-canvas);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
-  border-radius: 9999px;
+    background: var(--color-hairline);
+    border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+    background: var(--color-surface-hover);
 }
 
 /* =========================================================
-   PRINT / PDF EXPORT STYLES (Ctrl + P)
+   PRINT / PDF EXPORT (Ctrl + P) — light paper mode
    ========================================================= */
 @media print {
-  @page {
-    size: A4 portrait;
-    margin: 14mm 12mm;
-  }
+    @page {
+        size: A4 portrait;
+        margin: 14mm 12mm;
+    }
 
-  :root {
-    color-scheme: light;
-  }
+    :root {
+        color-scheme: light !important;
+    }
 
-  html,
-  body {
-    background: #ffffff !important;
-    color: #111111 !important;
-    font-size: 11pt;
-    line-height: 1.45;
-  }
+    html,
+    body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 11pt;
+        line-height: 1.45;
+    }
 
-  /* Hide navigation bars, sidebars, and non-print controls */
-  aside,
-  header,
-  .no-print {
-    display: none !important;
-  }
+    /* Hide navigation shell and interactive controls */
+    aside,
+    .no-print,
+    .print-hidden,
+    button {
+        display: none !important;
+    }
 
-  /* Expand main content to full page width */
-  .portfolio-shell {
-    display: block !important;
-  }
+    /* Expand reading area to full page width */
+    .portfolio-shell {
+        display: block !important;
+    }
 
-  .portfolio-main {
-    margin-left: 0 !important;
-    padding: 0 !important;
-    max-width: 100% !important;
-    width: 100% !important;
-  }
+    .portfolio-main {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
 
-  /* Prevent ugly page breaks inside cards, tables, and images */
-  section,
-  article,
-  figure,
-  table,
-  tr,
-  pre,
-  .print-card,
-  .avoid-break {
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
+    /* Motion elements must never be faded or shifted in the PDF */
+    [data-motion],
+    [data-motion] * {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
 
-  /* Clean light surfaces & borders for crisp PDF readability */
-  .print-card,
-  section,
-  article,
-  figure,
-  pre,
-  table {
-    background: #ffffff !important;
-    color: #111111 !important;
-    border-color: #d4d4d8 !important;
-    box-shadow: none !important;
-  }
+    /* Never split cards, figures, tables or code blocks across pages */
+    section,
+    article,
+    figure,
+    table,
+    tr,
+    pre,
+    img,
+    svg,
+    .print-card,
+    .avoid-break {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
 
-  /* Override dark theme text utilities inside print output */
-  h1,
-  h2,
-  h3,
-  h4,
-  strong,
-  th,
-  p,
-  li,
-  td,
-  span,
-  a,
-  code {
-    color: #111111 !important;
-  }
+    /* Flat paper surfaces with hairline borders */
+    .print-card,
+    section,
+    article,
+    figure,
+    pre,
+    table {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border-color: #e5e7eb !important;
+        box-shadow: none !important;
+        border-radius: 6px !important;
+    }
 
-  .print-muted {
-    color: #3f3f46 !important;
-  }
+    h1,
+    h2,
+    h3,
+    h4,
+    strong,
+    th,
+    p,
+    li,
+    td,
+    span,
+    a,
+    code {
+        color: #111827 !important;
+    }
 
-  .print-accent {
-    color: #1d4ed8 !important;
-  }
+    .kicker,
+    .print-accent {
+        color: #1d4ed8 !important;
+    }
 
-  .print-badge {
-    background: #f4f4f5 !important;
-    border: 1px solid #d4d4d8 !important;
-    color: #111111 !important;
-  }
+    .print-muted {
+        color: #4b5563 !important;
+    }
 
-  pre {
-    white-space: pre-wrap !important;
-    word-break: break-word !important;
-    background: #f8fafc !important;
-  }
+    .print-badge {
+        background: #f3f4f6 !important;
+        border: 1px solid #e5e7eb !important;
+        color: #111827 !important;
+    }
 
-  img {
-    max-width: 100% !important;
-    height: auto !important;
-    break-inside: avoid !important;
-  }
+    pre,
+    code {
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        background: #f9fafb !important;
+        border-color: #e5e7eb !important;
+    }
 
-  a {
-    text-decoration: none !important;
-  }
+    /* Keep evidence images sharp and fully visible */
+    img {
+        max-width: 100% !important;
+        height: auto !important;
+        image-rendering: auto !important;
+        filter: none !important;
+        opacity: 1 !important;
+    }
 
-  table {
-    width: 100% !important;
-    border-collapse: collapse !important;
-  }
+    a {
+        text-decoration: none !important;
+    }
 
-  th,
-  td {
-    border: 1px solid #d4d4d8 !important;
-  }
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+
+    th,
+    td {
+        border: 1px solid #e5e7eb !important;
+        padding: 6px 8px !important;
+    }
 }

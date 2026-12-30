@@ -4,6 +4,8 @@
     /* Warm ivory canvas — Hero & reading area */
     --color-paper: #f8f6f2;
     --color-paper-soft: #f0ece4;
+    /* Warm sand drafting paper — #thong-tin backdrop */
+    --color-sand: #efeae0;
     --color-ink: #171717;
     --color-ink-muted: #52525b;
     --color-hairline: #e2ddd2;
@@ -109,6 +111,15 @@ body {
         background-size: 18px 18px;
     }
 
+    /* Warm sand drafting grid — editorial sheet backdrop for #thong-tin */
+    .sand-grid {
+        background-color: var(--color-sand);
+        background-image:
+            linear-gradient(to right, rgb(29 41 57 / 0.055) 1px, transparent 1px),
+            linear-gradient(to bottom, rgb(29 41 57 / 0.055) 1px, transparent 1px);
+        background-size: 32px 32px;
+    }
+
     /* Warm diagonal ribbon texture + centre glow for dark blocks */
     .dark-ribbons {
         background-color: var(--color-night);
@@ -195,6 +206,7 @@ body {
 
     /* Warm textures & dotted backdrops must never consume ink */
     .ivory-dots,
+    .sand-grid,
     .dark-ribbons {
         background-color: transparent !important;
         background-image: none !important;

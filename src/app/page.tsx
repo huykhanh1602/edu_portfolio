@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Link from "next/link";
-import { ArrowUpRight, Star } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ClipboardList, FileText, ShieldCheck, Star } from "lucide-react";
 import {
     futureDirections,
     learningObjectives,
@@ -66,6 +66,103 @@ function HeadlineSpark() {
     );
 }
 
+/** Small tilted info chips floating beside the orange arch (desktop only) */
+function HeroFloatingChips() {
+    const chips = [
+        {
+            label: "06 Nhiệm vụ thực hành",
+            icon: ClipboardList,
+            position: "top-2 -left-16 -rotate-[6deg]",
+        },
+        {
+            label: "Prompt & AI Ethics",
+            icon: ShieldCheck,
+            position: "top-[4.25rem] -left-20 rotate-[4deg]",
+        },
+        {
+            label: "Web URL + PDF",
+            icon: FileText,
+            position: "top-10 -right-16 rotate-[6deg]",
+        },
+    ];
+
+    return (
+        <div
+            aria-hidden
+            className="pointer-events-none print:hidden absolute inset-0 hidden lg:block"
+        >
+            {chips.map((chip) => {
+                const Icon = chip.icon;
+                return (
+                    <span
+                        key={chip.label}
+                        className={`absolute inline-flex items-center gap-1.5 rounded-sm border border-hairline bg-paper/85 px-2.5 py-1.5 text-[11px] font-medium whitespace-nowrap text-ink-muted shadow-[0_12px_26px_-20px_rgba(23,23,23,0.65)] backdrop-blur-sm ${chip.position}`}
+                    >
+                        <Icon className="h-3.5 w-3.5 shrink-0 text-flame" strokeWidth={1.5} />
+                        {chip.label}
+                    </span>
+                );
+            })}
+        </div>
+    );
+}
+
+/** Hand-drawn stars, plus marks and short strokes around the hero */
+function HeroDoodles() {
+    return (
+        <div
+            aria-hidden
+            className="pointer-events-none print:hidden absolute inset-0 hidden lg:block"
+        >
+            <svg
+                viewBox="0 0 32 32"
+                fill="none"
+                className="absolute top-1 right-[9%] h-7 w-7 rotate-[12deg]"
+            >
+                <path
+                    d="M16 3.5 C17.2 11 19.4 13.6 26.5 15.5 C19.4 17.4 17.2 20 16 27.5 C14.8 20 12.6 17.4 5.5 15.5 C12.6 13.6 14.8 11 16 3.5 Z"
+                    stroke="#FD853A"
+                    strokeWidth="1.5"
+                    strokeLinejoin="round"
+                />
+            </svg>
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                className="absolute top-12 left-[5%] h-4 w-4 rotate-[-8deg]"
+            >
+                <path d="M12 4 L12 20" stroke="#FD853A" strokeWidth="1.5" strokeLinecap="round" />
+                <path d="M4 12 L20 12" stroke="#FD853A" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+            <svg
+                viewBox="0 0 60 24"
+                fill="none"
+                className="absolute top-28 left-[9%] h-5 w-14 rotate-[-6deg]"
+            >
+                <path
+                    d="M4 18 C18 8, 30 14, 46 6"
+                    stroke="#FD853A"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                />
+                <path d="M20 21 L30 17" stroke="#FD853A" strokeWidth="1.4" strokeLinecap="round" />
+            </svg>
+            <svg
+                viewBox="0 0 40 40"
+                fill="none"
+                className="absolute top-[46%] right-[4%] h-6 w-6 rotate-[18deg]"
+            >
+                <path
+                    d="M6 26 C14 12, 24 12, 34 22"
+                    stroke="#FD853A"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                />
+            </svg>
+        </div>
+    );
+}
+
 /** Hand-drawn stars / rays beside the dark #nhiem-vu heading */
 function DarkTitleDoodles() {
     return (
@@ -101,7 +198,7 @@ function DarkTitleDoodles() {
 /** Thẻ mục tiêu dạng card sáng, đánh số mono màu cam */
 function ObjectiveCard({ label, items }: { label: string; items: string[] }) {
     return (
-        <div className="h-full rounded-3xl border border-hairline bg-paper-soft p-6">
+        <div className="h-full rounded-md border border-hairline border-t-2 border-t-flame bg-paper p-6">
             <p className="kicker">{label}</p>
             <ol className="mt-4 space-y-4">
                 {items.map((item, index) => (
@@ -134,8 +231,19 @@ export default function HomePage() {
                     aria-hidden
                     className="pointer-events-none print:hidden absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-flame/10 blur-3xl"
                 />
+                {/* Two very soft orange glow spots in the hero corners */}
+                <div
+                    aria-hidden
+                    className="pointer-events-none print:hidden absolute -bottom-20 -left-24 h-56 w-56 rounded-full bg-flame/[0.08] blur-3xl"
+                />
+                <div
+                    aria-hidden
+                    className="pointer-events-none print:hidden absolute top-1/3 -right-24 h-64 w-64 rounded-full bg-flame/10 blur-3xl"
+                />
 
                 <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+                    <HeroDoodles />
+
                     {/* Greeting pill + sparks */}
                     <div className="flex justify-center">
                         <div className="relative">
@@ -191,8 +299,19 @@ export default function HomePage() {
                         </div>
 
                         {/* Center: orange arch + single frosted CTA capsule */}
-                        <div className="flex justify-center">
+                        <div className="relative flex justify-center">
+                            {/* Concentric hairline rings fading out behind the arch */}
+                            <div
+                                aria-hidden
+                                className="pointer-events-none print:hidden absolute inset-0 flex items-center justify-center"
+                            >
+                                <span className="h-[30rem] w-[30rem] rounded-full border border-flame/15" />
+                                <span className="absolute h-[38rem] w-[38rem] rounded-full border border-dashed border-flame/10" />
+                            </div>
+
                             <div className="relative w-[300px] max-w-full sm:w-[320px]">
+                                <HeroFloatingChips />
+
                                 <div className="relative aspect-[3/4] overflow-hidden rounded-t-full bg-gradient-to-b from-arch-soft via-arch to-flame shadow-[0_36px_70px_-40px_rgba(253,133,58,0.95)]">
                                     {avatarExists ? (
                                         // eslint-disable-next-line @next/next/no-img-element
@@ -258,17 +377,31 @@ export default function HomePage() {
                             </p>
                         </div>
                     </div>
+
+                    {/* Scroll cue hướng xuống #thong-tin */}
+                    <div className="mt-10 hidden justify-center md:flex print:hidden">
+                        <SectionLink
+                            id="thong-tin"
+                            className="group inline-flex flex-col items-center gap-1.5 font-mono text-[10px] tracking-[0.18em] text-ink-muted uppercase transition-colors duration-150 hover:text-flame"
+                        >
+                            Cuộn xuống
+                            <ArrowDown
+                                className="h-4 w-4 transition-transform duration-150 group-hover:translate-y-0.5"
+                                strokeWidth={1.5}
+                            />
+                        </SectionLink>
+                    </div>
                 </div>
             </section>
 
             {/* ============ SECTION 2 — THÔNG TIN ============ */}
             <section
                 id="thong-tin"
-                className="ivory-dots scroll-mt-28 pt-14 pb-14 md:pt-20 md:pb-20"
+                className="sand-grid border-y border-hairline scroll-mt-28 pt-14 pb-14 md:pt-20 md:pb-20"
             >
                 <div className="mx-auto max-w-6xl px-4 sm:px-6">
-                    {/* Giới thiệu + hồ sơ trong khối nền trắng ngà ấm */}
-                    <div className="rounded-[32px] border border-hairline bg-paper-soft p-6 md:p-8">
+                    {/* Giới thiệu + hồ sơ — khung giấy sắc cạnh, viền trên cam */}
+                    <div className="rounded-md border border-hairline border-t-2 border-t-flame bg-paper p-6 md:p-8">
                         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] lg:gap-12">
                             <div>
                                 <p className="kicker">Thông tin</p>
@@ -280,34 +413,34 @@ export default function HomePage() {
                                     {profileInfo.bio}
                                 </p>
 
-                                <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-edge pt-5">
-                                    <div>
+                                <dl className="mt-6 grid grid-cols-3 gap-3">
+                                    <div className="rounded-sm border border-hairline bg-paper-soft px-3 py-3 md:px-4">
                                         <dt className="font-mono text-[10px] tracking-[0.12em] text-ink-muted uppercase">
                                             Nhiệm vụ
                                         </dt>
-                                        <dd className="mt-1 font-mono text-2xl leading-none font-bold tracking-tight text-ink tabular-nums md:text-3xl">
+                                        <dd className="mt-1.5 font-mono text-xl leading-none font-bold tracking-tight text-ink tabular-nums md:text-2xl">
                                             {totalTasks}
                                         </dd>
                                         <p className="mt-1.5 text-[11px] text-ink-muted">
                                             bài thực hành
                                         </p>
                                     </div>
-                                    <div>
+                                    <div className="rounded-sm border border-hairline bg-paper-soft px-3 py-3 md:px-4">
                                         <dt className="font-mono text-[10px] tracking-[0.12em] text-ink-muted uppercase">
                                             Nhóm kỹ năng
                                         </dt>
-                                        <dd className="mt-1 font-mono text-2xl leading-none font-bold tracking-tight text-ink tabular-nums md:text-3xl">
+                                        <dd className="mt-1.5 font-mono text-xl leading-none font-bold tracking-tight text-ink tabular-nums md:text-2xl">
                                             {SKILL_GROUPS}
                                         </dd>
                                         <p className="mt-1.5 text-[11px] text-ink-muted">
                                             Kỹ năng số & AI
                                         </p>
                                     </div>
-                                    <div>
+                                    <div className="rounded-sm border border-hairline bg-paper-soft px-3 py-3 md:px-4">
                                         <dt className="font-mono text-[10px] tracking-[0.12em] text-ink-muted uppercase">
                                             Định dạng
                                         </dt>
-                                        <dd className="mt-1 font-mono text-2xl leading-none font-bold tracking-tight text-flame tabular-nums md:text-3xl">
+                                        <dd className="mt-1.5 font-mono text-xl leading-none font-bold tracking-tight text-flame tabular-nums md:text-2xl">
                                             100%
                                         </dd>
                                         <p className="mt-1.5 text-[11px] text-ink-muted">
@@ -318,7 +451,7 @@ export default function HomePage() {
                             </div>
 
                             {/* Hồ sơ — dùng div thay vì aside để không bị ẩn khi in */}
-                            <div className="rounded-2xl border border-hairline bg-paper p-5 shadow-sm md:p-6">
+                            <div className="rounded-md border border-hairline border-l-2 border-l-flame bg-paper-soft p-5 md:p-6">
                                 <p className="kicker">Hồ sơ</p>
                                 <h3 className="mt-2 text-lg font-semibold tracking-tight text-ink">
                                     {profileInfo.fullName}

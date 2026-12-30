@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #09090b;
+  --color-surface: #111116;
+  --color-surface-elevated: #18181b;
+  --color-border: #27272a;
+  --color-accent: #7aa2f7;
+  --color-accent-green: #9ece6a;
+  --color-foreground: #e4e4e7;
+  --color-muted: #a1a1aa;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-main: #09090b;
+  --bg-surface: #111116;
+  --bg-surface-elevated: #18181b;
+  --border-subtle: #27272a;
+  --tokyo-blue: #7aa2f7;
+  --tokyo-green: #9ece6a;
+  --text-primary: #e4e4e7;
+  --text-secondary: #a1a1aa;
+}
+
+html,
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* =========================================================
+   PRINT / PDF EXPORT STYLES (Ctrl + P)
+   ========================================================= */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 12mm;
+  }
+
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  /* Hide navigation bars, sidebars, and non-print controls */
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Expand main content to full page width */
+  .portfolio-shell {
+    display: block !important;
+  }
+
+  .portfolio-main {
+    margin-left: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  /* Prevent ugly page breaks inside cards, tables, and images */
+  section,
+  article,
+  figure,
+  table,
+  tr,
+  pre,
+  .print-card,
+  .avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Clean light surfaces & borders for crisp PDF readability */
+  .print-card,
+  section,
+  article,
+  figure,
+  pre,
+  table {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border-color: #d4d4d8 !important;
+    box-shadow: none !important;
+  }
+
+  /* Override dark theme text utilities inside print output */
+  h1,
+  h2,
+  h3,
+  h4,
+  strong,
+  th,
+  p,
+  li,
+  td,
+  span,
+  a,
+  code {
+    color: #111111 !important;
+  }
+
+  .print-muted {
+    color: #3f3f46 !important;
+  }
+
+  .print-accent {
+    color: #1d4ed8 !important;
+  }
+
+  .print-badge {
+    background: #f4f4f5 !important;
+    border: 1px solid #d4d4d8 !important;
+    color: #111111 !important;
+  }
+
+  pre {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    background: #f8fafc !important;
+  }
+
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+    break-inside: avoid !important;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  th,
+  td {
+    border: 1px solid #d4d4d8 !important;
+  }
+}

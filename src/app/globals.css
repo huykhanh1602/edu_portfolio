@@ -1,70 +1,136 @@
 @import "tailwindcss";
 
 @theme inline {
-    /* Tokyo Night EdTech tokens — see DESIGN.md */
-    --color-canvas: #0b0d14;
-    --color-surface: #131622;
-    --color-surface-hover: #1a1f30;
-    --color-hairline: #23293e;
-    --color-accent: #7aa2f7;
-    --color-mint: #9ece6a;
-    --color-violet: #bb9af7;
-    --color-ink: #e4e8f5;
-    --color-ink-muted: #94a0bd;
+    /* Light canvas — Hero & reading area */
+    --color-paper: #ffffff;
+    --color-paper-soft: #fafafa;
+    --color-ink: #171717;
+    --color-ink-muted: #52525b;
+    --color-hairline: #e4e4e7;
 
-    --font-sans: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
+    /* Dark sections — floating navbar & task block */
+    --color-night: #171717;
+    --color-night-deep: #141416;
+    --color-night-ink: #f4f4f5;
+    --color-night-muted: #a1a1aa;
+
+    /* Accents */
+    --color-flame: #fd853a;
+    --color-flame-strong: #f97316;
+    --color-arch: #feb273;
+    --color-arch-soft: #fdba74;
+    --color-success: #22c55e;
+    --color-success-soft: #4ade80;
+
+    --font-sans:
+        var(--font-plus-jakarta-sans), var(--font-be-vietnam-pro), ui-sans-serif, system-ui,
+        sans-serif;
     --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-    color-scheme: dark;
+    color-scheme: light;
 }
 
-html,
-body {
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+html {
     scroll-behavior: smooth;
 }
 
 body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-    background-color: color-mix(in oklab, var(--color-accent) 30%, transparent);
+    background-color: color-mix(in oklab, var(--color-flame) 28%, transparent);
     color: var(--color-ink);
-}
-
-/* Kicker / label helper used across sections */
-.kicker {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    line-height: 1rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-accent);
 }
 
 /* Subtle scrollbar */
 ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 10px;
+    height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--color-canvas);
+    background: var(--color-paper-soft);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--color-hairline);
-    border-radius: 4px;
+    background: #d4d4d8;
+    border-radius: 9999px;
+    border: 2px solid var(--color-paper-soft);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-surface-hover);
+    background: #a1a1aa;
+}
+
+/* =========================================================
+   COMPONENT UTILITIES
+   ========================================================= */
+@layer components {
+    /* Glass card for dark sections only — NEVER on light surfaces */
+    .glass-dark {
+        background-color: rgb(255 255 255 / 0.06);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgb(255 255 255 / 0.15);
+    }
+
+    /* Floating pill surface (navbar / mobile sheet) */
+    .glass-pill {
+        background-color: rgb(23 23 23 / 0.92);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgb(255 255 255 / 0.12);
+    }
+
+    /* kicker / label */
+    .kicker {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        line-height: 1rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--color-flame);
+    }
+}
+
+/* =========================================================
+   MARQUEE
+   ========================================================= */
+@keyframes marquee-x {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-x 30s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track,
+.marquee-wrap:focus-within .marquee-track {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .marquee-track {
+        animation: none;
+    }
 }
 
 /* =========================================================
@@ -88,7 +154,7 @@ body {
         line-height: 1.45;
     }
 
-    /* Hide navigation shell and interactive controls */
+    /* Hide navigation shell, controls, filters and decoration */
     aside,
     .no-print,
     .print-hidden,
@@ -96,19 +162,45 @@ body {
         display: none !important;
     }
 
-    /* Expand reading area to full page width */
-    .portfolio-shell {
-        display: block !important;
+    /* Dark sections become white paper blocks */
+    .night-section,
+    .night-section * {
+        background-color: transparent !important;
+        background-image: none !important;
+        color: #111827 !important;
+        border-color: #e5e7eb !important;
+        box-shadow: none !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
     }
 
-    .portfolio-main {
-        margin-left: 0 !important;
-        padding: 0 !important;
-        max-width: 100% !important;
-        width: 100% !important;
+    .night-section {
+        background-color: #ffffff !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        border-radius: 0 !important;
     }
 
-    /* Motion elements must never be faded or shifted in the PDF */
+    /* Deep orange accents for ink-friendly print */
+    .kicker,
+    .print-accent,
+    [class*="text-flame"] {
+        color: #c2410c !important;
+    }
+
+    .print-muted,
+    [class*="text-ink-muted"],
+    [class*="text-night-muted"] {
+        color: #4b5563 !important;
+    }
+
+    .print-badge {
+        background: #f3f4f6 !important;
+        border: 1px solid #e5e7eb !important;
+        color: #111827 !important;
+    }
+
+    /* Motion elements must never be faded, shifted or missing in the PDF */
     [data-motion],
     [data-motion] * {
         opacity: 1 !important;
@@ -133,7 +225,6 @@ body {
         page-break-inside: avoid !important;
     }
 
-    /* Flat paper surfaces with hairline borders */
     .print-card,
     section,
     article,
@@ -162,21 +253,6 @@ body {
         color: #111827 !important;
     }
 
-    .kicker,
-    .print-accent {
-        color: #1d4ed8 !important;
-    }
-
-    .print-muted {
-        color: #4b5563 !important;
-    }
-
-    .print-badge {
-        background: #f3f4f6 !important;
-        border: 1px solid #e5e7eb !important;
-        color: #111827 !important;
-    }
-
     pre,
     code {
         white-space: pre-wrap !important;
@@ -185,7 +261,7 @@ body {
         border-color: #e5e7eb !important;
     }
 
-    /* Keep evidence images sharp and fully visible */
+    /* Evidence images stay sharp and fully visible */
     img {
         max-width: 100% !important;
         height: auto !important;

@@ -43,109 +43,126 @@ export default async function TaskPage({ params }: TaskPageProps) {
     const nextTask = currentIndex < tasks.length - 1 ? tasks[currentIndex + 1] : null;
 
     return (
-        <div className="mx-auto w-full max-w-3xl space-y-5">
-            {/* Breadcrumb */}
-            <div className="no-print flex flex-wrap items-center justify-between gap-3">
-                <Link
-                    href="/"
-                    className="inline-flex items-center gap-1.5 text-sm text-ink-muted transition-colors duration-150 hover:text-accent"
-                >
-                    <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
-                    Quay lại Trang chủ
-                </Link>
-                <PrintButton label="In nhiệm vụ này" />
-            </div>
-
-            {/* Header */}
-            <MotionCard hover={false}>
-                <header className="print-card avoid-break rounded-2xl border border-hairline bg-surface p-6">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="print-badge rounded-md border border-accent/35 bg-accent/10 px-2 py-0.5 font-mono text-[11px] font-medium tracking-[0.12em] text-accent uppercase">
-                            {String(task.number).padStart(2, "0")} • {task.category}
-                        </span>
-                        <TaskStatusBadge status={task.status} label={task.statusLabel} />
-                    </div>
-                    <h1 className="mt-4 text-3xl leading-[1.15] font-bold tracking-tight text-ink md:text-5xl">
-                        {task.title}
-                    </h1>
-                    <p className="print-muted mt-4 max-w-3xl text-[15px] leading-relaxed text-ink-muted md:text-base">
-                        {task.summary}
-                    </p>
-                </header>
-            </MotionCard>
-
-            {/* Main content */}
-            <TaskDetailContent task={task} />
-
-            {/* Prev / Next navigation */}
-            <nav
-                aria-label="Điều hướng giữa các nhiệm vụ"
-                className="no-print grid gap-3 border-t border-hairline pt-6 sm:grid-cols-2"
-            >
-                {prevTask ? (
-                    <Link
-                        href={`/tasks/${prevTask.id}`}
-                        className="flex items-center gap-3 rounded-xl border border-hairline bg-surface p-4 transition-colors duration-200 hover:border-accent/50 hover:bg-surface-hover"
-                    >
-                        <ArrowLeft className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.75} />
-                        <div className="min-w-0">
-                            <p className="font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
-                                Nhiệm vụ trước
-                            </p>
-                            <p className="truncate text-sm font-semibold text-ink">
-                                {prevTask.number}. {prevTask.shortTitle}
-                            </p>
-                        </div>
-                    </Link>
-                ) : (
+        <div className="min-h-screen bg-paper pt-24 pb-20 md:pt-28">
+            {/* Dark rounded header + breadcrumb */}
+            <div className="mx-auto max-w-6xl px-4 sm:px-6">
+                <div className="no-print print:hidden mb-4 flex flex-wrap items-center justify-between gap-3">
                     <Link
                         href="/"
-                        className="flex items-center gap-3 rounded-xl border border-hairline bg-surface p-4 transition-colors duration-200 hover:border-accent/50 hover:bg-surface-hover"
+                        className="inline-flex items-center gap-1.5 text-sm text-ink-muted transition-colors duration-150 hover:text-flame"
                     >
-                        <ArrowLeft className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.75} />
-                        <div className="min-w-0">
-                            <p className="font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
-                                Quay về
-                            </p>
-                            <p className="truncate text-sm font-semibold text-ink">
-                                Trang chủ & Giới thiệu
-                            </p>
-                        </div>
+                        <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
+                        Quay lại Trang chủ
                     </Link>
-                )}
+                    <PrintButton label="In nhiệm vụ này" />
+                </div>
 
-                {nextTask ? (
-                    <Link
-                        href={`/tasks/${nextTask.id}`}
-                        className="flex items-center justify-end gap-3 rounded-xl border border-hairline bg-surface p-4 text-right transition-colors duration-200 hover:border-accent/50 hover:bg-surface-hover"
-                    >
-                        <div className="min-w-0">
-                            <p className="font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
-                                Nhiệm vụ tiếp theo
-                            </p>
-                            <p className="truncate text-sm font-semibold text-ink">
-                                {nextTask.number}. {nextTask.shortTitle}
-                            </p>
-                        </div>
-                        <ArrowRight className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.75} />
-                    </Link>
-                ) : (
-                    <Link
-                        href="/summary"
-                        className="flex items-center justify-end gap-3 rounded-xl border border-hairline bg-surface p-4 text-right transition-colors duration-200 hover:border-mint/50 hover:bg-surface-hover"
-                    >
-                        <div className="min-w-0">
-                            <p className="font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
-                                Hoàn thành 6 nhiệm vụ
-                            </p>
-                            <p className="truncate text-sm font-semibold text-mint">
-                                Đến Trang Tổng kết
+                <MotionCard hover={false}>
+                    <header className="night-section relative overflow-hidden rounded-3xl bg-night p-8 text-night-ink md:p-10">
+                        <div
+                            aria-hidden
+                            className="pointer-events-none print:hidden absolute -top-20 -right-16 h-64 w-64 rounded-full bg-flame/20 blur-3xl"
+                        />
+                        <div className="relative">
+                            <div className="flex flex-wrap items-center gap-2.5">
+                                <span className="print-badge rounded-full border border-flame/40 bg-flame/15 px-3 py-1 font-mono text-[10px] tracking-[0.12em] text-arch-soft uppercase">
+                                    {String(task.number).padStart(2, "0")} • {task.category}
+                                </span>
+                                <TaskStatusBadge status={task.status} label={task.statusLabel} />
+                            </div>
+
+                            <h1 className="mt-5 max-w-3xl text-3xl leading-[1.15] font-bold tracking-tight text-night-ink md:text-5xl">
+                                {task.title}
+                            </h1>
+
+                            <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-night-muted md:text-base">
+                                {task.summary}
                             </p>
                         </div>
-                        <ArrowRight className="h-4 w-4 shrink-0 text-mint" strokeWidth={1.75} />
-                    </Link>
-                )}
-            </nav>
+                    </header>
+                </MotionCard>
+            </div>
+
+            {/* Light reading column */}
+            <div className="mx-auto mt-6 max-w-3xl px-4 sm:px-6">
+                <TaskDetailContent task={task} />
+
+                {/* Prev / Next navigation */}
+                <nav
+                    aria-label="Điều hướng giữa các nhiệm vụ"
+                    className="no-print print:hidden grid gap-3 border-t border-hairline pt-6 sm:grid-cols-2"
+                >
+                    {prevTask ? (
+                        <Link
+                            href={`/tasks/${prevTask.id}`}
+                            className="flex items-center gap-3 rounded-2xl border border-hairline bg-white p-4 transition-colors duration-200 hover:border-flame/60"
+                        >
+                            <ArrowLeft className="h-4 w-4 shrink-0 text-flame" strokeWidth={1.75} />
+                            <div className="min-w-0">
+                                <p className="font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
+                                    Nhiệm vụ trước
+                                </p>
+                                <p className="truncate text-sm font-semibold text-ink">
+                                    {prevTask.number}. {prevTask.shortTitle}
+                                </p>
+                            </div>
+                        </Link>
+                    ) : (
+                        <Link
+                            href="/"
+                            className="flex items-center gap-3 rounded-2xl border border-hairline bg-white p-4 transition-colors duration-200 hover:border-flame/60"
+                        >
+                            <ArrowLeft className="h-4 w-4 shrink-0 text-flame" strokeWidth={1.75} />
+                            <div className="min-w-0">
+                                <p className="font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
+                                    Quay về
+                                </p>
+                                <p className="truncate text-sm font-semibold text-ink">
+                                    Trang chủ & Giới thiệu
+                                </p>
+                            </div>
+                        </Link>
+                    )}
+
+                    {nextTask ? (
+                        <Link
+                            href={`/tasks/${nextTask.id}`}
+                            className="flex items-center justify-end gap-3 rounded-2xl border border-hairline bg-white p-4 text-right transition-colors duration-200 hover:border-flame/60"
+                        >
+                            <div className="min-w-0">
+                                <p className="font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
+                                    Nhiệm vụ tiếp theo
+                                </p>
+                                <p className="truncate text-sm font-semibold text-ink">
+                                    {nextTask.number}. {nextTask.shortTitle}
+                                </p>
+                            </div>
+                            <ArrowRight
+                                className="h-4 w-4 shrink-0 text-flame"
+                                strokeWidth={1.75}
+                            />
+                        </Link>
+                    ) : (
+                        <Link
+                            href="/summary"
+                            className="flex items-center justify-end gap-3 rounded-2xl border border-hairline bg-white p-4 text-right transition-colors duration-200 hover:border-[#22C55E]/60"
+                        >
+                            <div className="min-w-0">
+                                <p className="font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
+                                    Hoàn thành 6 nhiệm vụ
+                                </p>
+                                <p className="truncate text-sm font-semibold text-[#16A34A]">
+                                    Đến Trang Tổng kết
+                                </p>
+                            </div>
+                            <ArrowRight
+                                className="h-4 w-4 shrink-0 text-[#22C55E]"
+                                strokeWidth={1.75}
+                            />
+                        </Link>
+                    )}
+                </nav>
+            </div>
         </div>
     );
 }

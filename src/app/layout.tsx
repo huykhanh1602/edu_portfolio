@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { Sidebar } from "@/components/Sidebar";
+import { FloatingNav } from "@/components/FloatingNav";
 import { MobileNav } from "@/components/MobileNav";
 import { MotionProvider } from "@/components/MotionProvider";
 
-const beVietnamPro = Be_Vietnam_Pro({
+const plusJakartaSans = Plus_Jakarta_Sans({
     subsets: ["vietnamese", "latin"],
     weight: ["400", "500", "600", "700"],
-    variable: "--font-be-vietnam-pro",
+    variable: "--font-plus-jakarta-sans",
     display: "swap",
 });
 
@@ -31,18 +31,16 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="vi" className={`${beVietnamPro.variable} ${jetbrainsMono.variable}`}>
-            <body className="min-h-screen bg-canvas font-sans text-ink antialiased">
+        <html lang="vi" className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}>
+            <body className="min-h-screen bg-paper font-sans text-ink antialiased">
                 <MotionProvider>
-                    <div className="portfolio-shell flex min-h-screen flex-col lg:flex-row">
-                        <Sidebar />
-                        <MobileNav />
-                        <main className="portfolio-main flex-1 lg:ml-72">
-                            <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
-                                {children}
-                            </div>
-                        </main>
+                    {/* Desktop: floating pill navbar */}
+                    <div className="no-print fixed inset-x-0 top-0 z-50 mx-auto hidden max-w-5xl px-4 pt-4 lg:block print:hidden">
+                        <FloatingNav />
                     </div>
+                    {/* Mobile: compact pill + animated sheet */}
+                    <MobileNav />
+                    <main className="portfolio-main">{children}</main>
                 </MotionProvider>
             </body>
         </html>

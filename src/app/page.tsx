@@ -1,264 +1,233 @@
+import fs from "node:fs";
+import path from "node:path";
 import Link from "next/link";
-import {
-    ArrowRight,
-    BookOpen,
-    Compass,
-    FileText,
-    FolderTree,
-    GraduationCap,
-    Search,
-    Sparkles,
-    Target,
-} from "lucide-react";
-import { learningObjectives, portfolioPurposes, profileInfo } from "@/data/portfolio";
+import { ArrowUpRight, Star } from "lucide-react";
+import { learningObjectives, profileInfo } from "@/data/portfolio";
 import { tasks } from "@/data/tasks";
-import { TaskStatusBadge } from "@/components/TaskStatusBadge";
 import { PrintButton } from "@/components/PrintButton";
-import { MotionCard } from "@/components/MotionCard";
+import { TaskGallery } from "@/components/TaskGallery";
+import { SkillsMarquee } from "@/components/SkillsMarquee";
 
-function getTaskIcon(taskNumber: number) {
-    switch (taskNumber) {
-        case 1:
-            return FolderTree;
-        case 2:
-            return Search;
-        case 3:
-            return Sparkles;
-        default:
-            return FileText;
-    }
+/** Three hand-drawn orange spark strokes */
+function SparkStrokes({ className = "" }: { className?: string }) {
+    return (
+        <svg
+            aria-hidden
+            viewBox="0 0 40 40"
+            fill="none"
+            className={`pointer-events-none print:hidden h-8 w-8 ${className}`}
+        >
+            <path d="M6 20 L16 20" stroke="#FD853A" strokeWidth="2" strokeLinecap="round" />
+            <path d="M12 12 L20 17" stroke="#FD853A" strokeWidth="2" strokeLinecap="round" />
+            <path d="M12 28 L20 23" stroke="#FD853A" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+    );
 }
 
-/** Tasks 3, 5, 6 belong to the AI / creative group (violet accent) */
-const AI_TASKS = new Set([3, 5, 6]);
+/** Short underline stroke in front of headline line 2 */
+function HeadlineSpark() {
+    return (
+        <svg
+            aria-hidden
+            viewBox="0 0 48 12"
+            fill="none"
+            className="pointer-events-none print:hidden hidden h-3 w-10 shrink-0 md:block"
+        >
+            <path
+                d="M2 8 C12 2, 22 10, 34 5"
+                stroke="#FD853A"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+            />
+        </svg>
+    );
+}
 
 export default function HomePage() {
-    const totalTasks = tasks.length;
-    const readyTasks = tasks.filter((task) => task.status !== "template").length;
-    const progressRatio = totalTasks === 0 ? 0 : readyTasks / totalTasks;
+    const avatarExists = fs.existsSync(path.join(process.cwd(), "public", "images", "avatar.png"));
 
-    const statusRows = [
-        {
-            label: "Đã hoàn thành",
-            value: tasks.filter((task) => task.status === "completed").length,
-            dot: "bg-mint",
-        },
-        {
-            label: "Đang hoàn thiện",
-            value: tasks.filter((task) => task.status === "in-progress").length,
-            dot: "bg-accent",
-        },
-        {
-            label: "Khung mẫu",
-            value: tasks.filter((task) => task.status === "template").length,
-            dot: "bg-hairline",
-        },
-    ];
+    const totalTasks = tasks.length;
+    const completedTasks = tasks.filter((task) => task.status !== "template").length;
 
     return (
-        <div className="space-y-5">
-            {/* Bento Hero: profile (left) + progress (right) */}
-            <section className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
-                <MotionCard className="print-card avoid-break rounded-2xl border border-hairline bg-surface p-6">
-                    <div className="flex flex-wrap items-center gap-2">
-                        <span className="kicker inline-flex items-center gap-1.5">
-                            <GraduationCap className="h-3.5 w-3.5" strokeWidth={1.75} />
-                            Portfolio môn học
-                        </span>
-                        <span className="print-badge rounded-md border border-hairline bg-surface-hover px-2 py-0.5 text-[11px] text-ink-muted">
-                            {profileInfo.semester}
-                        </span>
+        <>
+            {/* ============ SECTION 1 — LIGHT HERO ============ */}
+            <section
+                id="about"
+                className="relative scroll-mt-24 overflow-hidden bg-paper pt-28 pb-16 md:pt-36"
+            >
+                <div
+                    aria-hidden
+                    className="pointer-events-none print:hidden absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-flame/10 blur-3xl"
+                />
+
+                <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+                    {/* Greeting pill + sparks */}
+                    <div className="flex justify-center">
+                        <div className="relative">
+                            <span className="inline-flex items-center rounded-full border border-hairline bg-paper-soft px-4 py-1.5 text-sm text-ink-muted">
+                                Xin chào!
+                            </span>
+                            <SparkStrokes className="absolute -top-3 -left-8 rotate-[-20deg]" />
+                            <SparkStrokes className="absolute -right-7 -bottom-2 rotate-[150deg] scale-75" />
+                        </div>
                     </div>
 
-                    <h1 className="mt-4 max-w-3xl text-3xl leading-[1.15] font-bold tracking-tight text-ink md:text-5xl">
-                        {profileInfo.courseName}
+                    {/* Headline */}
+                    <h1 className="mt-6 text-center text-4xl leading-[1.08] font-bold tracking-tight text-ink md:text-6xl">
+                        Mình là <span className="text-flame">Khánh,</span>
+                        <span className="mt-3 flex items-center justify-center gap-3 text-xl font-semibold tracking-tight text-ink md:text-3xl">
+                            <HeadlineSpark />
+                            Sinh viên CNTT • UET
+                        </span>
                     </h1>
 
-                    <p className="print-muted mt-4 max-w-3xl text-[15px] leading-relaxed text-ink-muted md:text-base">
-                        {profileInfo.bio}
-                    </p>
-
-                    <dl className="mt-6 grid gap-x-6 gap-y-0 border-t border-hairline sm:grid-cols-2">
-                        {[
-                            { label: "Sinh viên", value: profileInfo.fullName, mono: false },
-                            { label: "MSSV", value: profileInfo.studentId, mono: true },
-                            { label: "Mã học phần", value: profileInfo.courseCode, mono: true },
-                            { label: "Giảng viên", value: profileInfo.instructor, mono: false },
-                        ].map((item) => (
-                            <div
-                                key={item.label}
-                                className="flex items-baseline justify-between gap-3 border-b border-hairline py-3 last:border-b-0"
-                            >
-                                <dt className="print-muted shrink-0 font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
-                                    {item.label}
-                                </dt>
-                                <dd
-                                    className={`text-right text-sm font-medium text-ink ${
-                                        item.mono ? "font-mono tabular-nums" : ""
-                                    }`}
-                                >
-                                    {item.value}
-                                </dd>
-                            </div>
-                        ))}
-                    </dl>
-
-                    <p className="print-muted mt-4 text-xs text-ink-muted">
-                        {profileInfo.university}
-                    </p>
-                </MotionCard>
-
-                <MotionCard delay={0.05} hover={false} className="h-full">
-                    <div className="print-card avoid-break flex h-full flex-col rounded-2xl border border-hairline bg-surface p-6">
-                        <p className="kicker">Tiến độ</p>
-
-                        <div className="mt-3 flex items-baseline gap-1">
-                            <span className="font-mono text-4xl leading-none font-semibold text-ink tabular-nums">
-                                {readyTasks}
-                            </span>
-                            <span className="font-mono text-lg text-ink-muted tabular-nums">
-                                /{totalTasks}
-                            </span>
-                            <span className="ml-1.5 text-sm text-ink-muted">Nhiệm vụ</span>
-                        </div>
-
-                        <div className="mt-4 h-1 w-full overflow-hidden rounded-md bg-hairline">
-                            <div
-                                className="h-full w-full origin-left rounded-md bg-accent transition-transform duration-500"
-                                style={{ transform: `scaleX(${progressRatio})` }}
-                            />
-                        </div>
-
-                        <dl className="mt-5 space-y-2.5 border-t border-hairline pt-4">
-                            {statusRows.map((row) => (
-                                <div
-                                    key={row.label}
-                                    className="flex items-center justify-between gap-3 text-sm"
-                                >
-                                    <dt className="flex items-center gap-2 text-ink-muted">
-                                        <span className={`h-1.5 w-1.5 rounded-full ${row.dot}`} />
-                                        {row.label}
+                    {/* Three-column hero */}
+                    <div className="mt-12 grid items-end gap-10 lg:grid-cols-3">
+                        {/* Left: short quote + meta */}
+                        <div>
+                            <p className="kicker">Mục tiêu học phần</p>
+                            <p className="mt-3 max-w-xs text-[15px] leading-relaxed text-ink-muted">
+                                “{learningObjectives[0]}”
+                            </p>
+                            <dl className="mt-6 space-y-2.5 border-t border-hairline pt-4 text-sm">
+                                <div className="flex items-baseline justify-between gap-3">
+                                    <dt className="font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
+                                        Sinh viên
                                     </dt>
-                                    <dd className="font-mono text-ink tabular-nums">{row.value}</dd>
+                                    <dd className="text-right font-medium text-ink">
+                                        {profileInfo.fullName}
+                                    </dd>
                                 </div>
-                            ))}
-                        </dl>
+                                <div className="flex items-baseline justify-between gap-3">
+                                    <dt className="font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
+                                        MSSV
+                                    </dt>
+                                    <dd className="text-right font-mono text-ink tabular-nums">
+                                        {profileInfo.studentId}
+                                    </dd>
+                                </div>
+                                <div className="flex items-baseline justify-between gap-3">
+                                    <dt className="font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
+                                        Học kỳ
+                                    </dt>
+                                    <dd className="text-right text-ink">{profileInfo.semester}</dd>
+                                </div>
+                            </dl>
+                        </div>
 
-                        <div className="mt-auto pt-5">
-                            <PrintButton className="w-full" />
+                        {/* Center: orange arch + dual glass CTA */}
+                        <div className="flex justify-center">
+                            <div className="relative w-[280px] max-w-full">
+                                <div className="relative aspect-[3/4] overflow-hidden rounded-t-full bg-gradient-to-b from-arch-soft via-arch to-flame">
+                                    {avatarExists ? (
+                                        // eslint-disable-next-line @next/next/no-img-element
+                                        <img
+                                            src="/images/avatar.png"
+                                            alt={`Ảnh chân dung ${profileInfo.fullName}`}
+                                            className="h-full w-full object-cover"
+                                        />
+                                    ) : (
+                                        <div className="flex h-full w-full flex-col items-center justify-center gap-3 px-8 text-center">
+                                            <span className="font-mono text-5xl font-bold text-white/95">
+                                                VK
+                                            </span>
+                                            <span className="max-w-[170px] text-[11px] leading-relaxed text-white/80">
+                                                Ảnh chân dung: public/images/avatar.png
+                                            </span>
+                                        </div>
+                                    )}
+                                </div>
+
+                                {/* CTA cluster overlapping the arch base */}
+                                <div className="absolute inset-x-0 bottom-5 flex flex-wrap items-center justify-center gap-2 px-3">
+                                    <Link
+                                        href="/#tasks"
+                                        className="inline-flex items-center gap-1.5 rounded-full bg-flame px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-flame-strong active:scale-[0.98]"
+                                    >
+                                        Xem 6 Nhiệm vụ
+                                        <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
+                                    </Link>
+                                    <PrintButton variant="glass" label="Xuất PDF" />
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Right: rating + progress stat */}
+                        <div className="flex flex-col items-center lg:items-end">
+                            <div className="flex items-center gap-1">
+                                {Array.from({ length: 5 }).map((_, index) => (
+                                    <Star
+                                        key={index}
+                                        className="h-5 w-5 fill-flame text-flame"
+                                        strokeWidth={1.5}
+                                    />
+                                ))}
+                            </div>
+                            <p className="mt-4 font-mono text-5xl leading-none font-bold tracking-tight text-ink tabular-nums">
+                                {completedTasks}
+                                <span className="text-hairline">/{totalTasks}</span>
+                            </p>
+                            <p className="mt-2 text-sm text-ink-muted">Nhiệm vụ hoàn thành</p>
+                            <p className="mt-4 max-w-[240px] text-right text-xs leading-relaxed text-ink-muted">
+                                {profileInfo.courseName}
+                            </p>
                         </div>
                     </div>
-                </MotionCard>
+                </div>
             </section>
 
-            {/* Learning objectives & Portfolio purpose */}
-            <section className="grid gap-4 md:grid-cols-2">
-                <MotionCard delay={0.1} className="h-full">
-                    <article className="print-card avoid-break h-full rounded-2xl border border-hairline bg-surface p-6">
-                        <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight text-ink md:text-2xl">
-                            <Target className="h-5 w-5 text-accent" strokeWidth={1.75} />
-                            Mục tiêu học tập
-                        </h2>
-                        <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-ink-muted">
-                            {learningObjectives.map((item, idx) => (
-                                <li key={idx} className="flex items-start gap-2.5">
-                                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                                    <span className="text-ink">{item}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </article>
-                </MotionCard>
+            {/* ============ SECTION 2 — DARK TASK BLOCK ============ */}
+            <section
+                id="tasks"
+                className="night-section relative scroll-mt-24 overflow-hidden rounded-t-[36px] bg-night px-4 pt-16 pb-16 text-night-ink md:rounded-t-[44px] md:px-6 md:pt-20 md:pb-20"
+            >
+                {/* Soft orange glows */}
+                <div
+                    aria-hidden
+                    className="pointer-events-none print:hidden absolute -top-16 -right-24 h-80 w-80 rounded-full bg-flame/20 blur-3xl"
+                />
+                <div
+                    aria-hidden
+                    className="pointer-events-none print:hidden absolute -bottom-24 -left-20 h-80 w-80 rounded-full bg-flame/10 blur-3xl"
+                />
 
-                <MotionCard delay={0.15} className="h-full">
-                    <article className="print-card avoid-break h-full rounded-2xl border border-hairline bg-surface p-6">
-                        <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight text-ink md:text-2xl">
-                            <Compass className="h-5 w-5 text-mint" strokeWidth={1.75} />
-                            Mục tiêu của Portfolio
-                        </h2>
-                        <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-ink-muted">
-                            {portfolioPurposes.map((item, idx) => (
-                                <li key={idx} className="flex items-start gap-2.5">
-                                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-mint" />
-                                    <span className="text-ink">{item}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </article>
-                </MotionCard>
-            </section>
+                {/* Subtle wave lines */}
+                <svg
+                    aria-hidden
+                    viewBox="0 0 1440 200"
+                    preserveAspectRatio="none"
+                    className="pointer-events-none print:hidden absolute inset-x-0 top-24 h-40 w-full opacity-[0.12]"
+                >
+                    <path
+                        d="M0,120 C240,40 480,160 720,90 S1200,20 1440,110"
+                        fill="none"
+                        stroke="#FD853A"
+                        strokeWidth="1.5"
+                    />
+                    <path
+                        d="M0,150 C240,80 480,190 720,130 S1200,60 1440,150"
+                        fill="none"
+                        stroke="#FD853A"
+                        strokeWidth="1"
+                    />
+                </svg>
 
-            {/* Bento grid of 6 tasks */}
-            <section className="space-y-4">
-                <div className="flex flex-wrap items-end justify-between gap-3 border-b border-hairline pb-4">
-                    <div>
-                        <h2 className="text-xl font-semibold tracking-tight text-ink md:text-2xl">
-                            Tổng quan 6 nhiệm vụ thực hành
+                <div className="relative mx-auto max-w-6xl">
+                    <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                        <h2 className="text-3xl leading-[1.1] font-bold tracking-tight text-night-ink md:text-5xl">
+                            Các <span className="text-flame">Nhiệm vụ</span>
                         </h2>
-                        <p className="print-muted mt-1 max-w-3xl text-[15px] leading-relaxed text-ink-muted">
-                            Chọn từng nhiệm vụ để xem chi tiết mục tiêu, sản phẩm minh họa và nhận
-                            xét phản tư.
+                        <p className="max-w-md text-[15px] leading-relaxed text-night-muted">
+                            Sáu nhiệm vụ thực hành được hệ thống theo trình tự: mục tiêu, quy trình
+                            thực hiện, minh chứng và bài học rút ra.
                         </p>
                     </div>
-                    <Link
-                        href="/summary"
-                        className="no-print inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-colors duration-150 hover:text-ink"
-                    >
-                        <BookOpen className="h-4 w-4" strokeWidth={1.75} />
-                        Xem trang Tổng kết
-                    </Link>
-                </div>
 
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-                    {tasks.map((task, index) => {
-                        const Icon = getTaskIcon(task.number);
-                        const isAi = AI_TASKS.has(task.number);
-                        return (
-                            <MotionCard key={task.id} delay={index * 0.05} className="h-full">
-                                <Link
-                                    href={`/tasks/${task.id}`}
-                                    className="print-card avoid-break group flex h-full flex-col rounded-2xl border border-hairline bg-surface p-6 transition-colors duration-200 hover:border-accent/50 hover:bg-surface-hover"
-                                >
-                                    <div className="flex items-start justify-between gap-3">
-                                        <span className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.12em] text-accent tabular-nums">
-                                            <Icon className="h-4 w-4" strokeWidth={1.75} />
-                                            {String(task.number).padStart(2, "0")}
-                                        </span>
-                                        <span
-                                            className={`print-badge rounded-md border px-2 py-0.5 text-[11px] font-medium ${
-                                                isAi
-                                                    ? "border-violet/35 bg-violet/10 text-violet"
-                                                    : "border-accent/35 bg-accent/10 text-accent"
-                                            }`}
-                                        >
-                                            {isAi ? "AI" : "Kỹ năng số"}
-                                        </span>
-                                    </div>
-
-                                    <h3 className="mt-3 text-base font-semibold tracking-tight text-ink transition-colors duration-150 group-hover:text-accent">
-                                        {task.shortTitle}
-                                    </h3>
-
-                                    <p className="print-muted mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
-                                        {task.summary}
-                                    </p>
-
-                                    <div className="mt-4 flex items-center justify-between gap-2 border-t border-hairline pt-3">
-                                        <TaskStatusBadge
-                                            status={task.status}
-                                            label={task.statusLabel}
-                                        />
-                                        <ArrowRight
-                                            className="no-print h-4 w-4 shrink-0 text-accent transition-transform duration-200 group-hover:translate-x-0.5"
-                                            strokeWidth={1.75}
-                                        />
-                                    </div>
-                                </Link>
-                            </MotionCard>
-                        );
-                    })}
+                    <TaskGallery />
+                    <SkillsMarquee />
                 </div>
             </section>
-        </div>
+        </>
     );
 }

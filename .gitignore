@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local design references (not part of app source)
+/*.png
+/*.zip
+/Plugin_/

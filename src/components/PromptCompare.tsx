@@ -8,8 +8,9 @@ import { CopyButton } from "@/components/CopyButton";
 
 type View = "before" | "both" | "after";
 
-/** Shared easing curve — DESIGN.md §5 */
+/** Shared easing curve — DESIGN.md §6 */
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const SPRING = { type: "spring", stiffness: 420, damping: 34 } as const;
 
 const VIEWS: { id: View; label: string }[] = [
     { id: "before", label: "Before" },
@@ -22,16 +23,16 @@ function PromptPanel({ data, tone }: { data: PromptComparison; tone: "before" | 
 
     return (
         <article
-            className={`print-card avoid-break flex flex-col rounded-2xl border bg-surface p-5 ${
-                isAfter ? "border-mint/35" : "border-hairline"
+            className={`print-card avoid-break flex flex-col rounded-2xl border bg-paper-soft p-5 ${
+                isAfter ? "border-[#22C55E]/35" : "border-hairline"
             }`}
         >
             <div className="mb-3">
                 <span
-                    className={`print-badge inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold ${
+                    className={`print-badge inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.08em] ${
                         isAfter
-                            ? "border-mint/40 bg-mint/10 text-mint"
-                            : "border-hairline bg-surface-hover text-ink-muted"
+                            ? "border-[#22C55E]/35 bg-[#22C55E]/10 text-[#16A34A]"
+                            : "border-hairline bg-white text-ink-muted"
                     }`}
                 >
                     {isAfter ? (
@@ -44,7 +45,7 @@ function PromptPanel({ data, tone }: { data: PromptComparison; tone: "before" | 
             </div>
 
             <div className="relative mb-4">
-                <pre className="rounded-xl border border-hairline bg-canvas p-4 pr-11 font-mono text-xs leading-relaxed whitespace-pre-wrap text-ink">
+                <pre className="rounded-xl border border-hairline bg-white p-4 pr-11 font-mono text-xs leading-relaxed whitespace-pre-wrap text-ink">
                     {data.prompt}
                 </pre>
                 <CopyButton
@@ -64,7 +65,7 @@ function PromptPanel({ data, tone }: { data: PromptComparison; tone: "before" | 
                     <li key={idx} className="flex items-start gap-2">
                         <span
                             className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${
-                                isAfter ? "bg-mint" : "bg-ink-muted"
+                                isAfter ? "bg-[#22C55E]" : "bg-ink-muted"
                             }`}
                         />
                         <span className={isAfter ? "text-ink" : undefined}>{item}</span>
@@ -86,8 +87,8 @@ export function PromptCompare({ before, after, improvements }: PromptCompareProp
 
     return (
         <div className="space-y-4">
-            {/* Segmented control */}
-            <div className="no-print inline-flex items-center gap-1 rounded-xl border border-hairline bg-surface p-1">
+            {/* Capsule toggle */}
+            <div className="no-print print:hidden inline-flex items-center gap-1 rounded-full border border-hairline bg-paper-soft p-1">
                 {VIEWS.map((item) => {
                     const active = view === item.id;
                     return (
@@ -96,26 +97,30 @@ export function PromptCompare({ before, after, improvements }: PromptCompareProp
                             type="button"
                             onClick={() => setView(item.id)}
                             aria-pressed={active}
-                            className={`relative cursor-pointer rounded-lg px-3 py-1.5 font-mono text-xs tracking-wide transition-colors duration-150 active:scale-[0.98] ${
-                                active ? "text-ink" : "text-ink-muted hover:text-ink"
-                            }`}
+                            className="relative cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-xs tracking-[0.08em] transition-colors duration-150 active:scale-[0.98]"
                         >
                             {active && (
                                 <motion.span
                                     layoutId="prompt-compare-tab"
                                     data-motion=""
-                                    className="absolute inset-0 rounded-lg border border-accent/50 bg-accent/10"
-                                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                                    className="absolute inset-0 rounded-full bg-flame"
+                                    transition={SPRING}
                                 />
                             )}
-                            <span className="relative z-10">{item.label}</span>
+                            <span
+                                className={`relative z-10 ${
+                                    active ? "font-medium text-white" : "text-ink-muted"
+                                }`}
+                            >
+                                {item.label}
+                            </span>
                         </button>
                     );
                 })}
             </div>
 
             {/* On-screen comparison with smooth swap */}
-            <div className="no-print">
+            <div className="no-print print:hidden">
                 <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                         key={view}
@@ -141,13 +146,13 @@ export function PromptCompare({ before, after, improvements }: PromptCompareProp
             </div>
 
             {improvements && improvements.length > 0 && (
-                <div className="print-card avoid-break rounded-2xl border border-hairline bg-surface p-5">
+                <div className="print-card avoid-break rounded-2xl border border-hairline bg-white p-5">
                     <h3 className="kicker mb-3">Các yếu tố giúp Prompt cải tiến hiệu quả hơn</h3>
                     <div className="grid gap-3 sm:grid-cols-2">
                         {improvements.map((item, idx) => (
                             <div
                                 key={idx}
-                                className="rounded-xl border border-hairline bg-surface-hover px-3.5 py-2.5 text-sm leading-relaxed text-ink"
+                                className="rounded-xl border border-hairline bg-paper-soft px-3.5 py-2.5 text-sm leading-relaxed text-ink"
                             >
                                 {item}
                             </div>

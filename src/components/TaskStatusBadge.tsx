@@ -7,12 +7,12 @@ interface TaskStatusBadgeProps {
 }
 
 const BASE =
-    "print-badge inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 font-mono text-[11px] font-medium";
+    "print-badge inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-[0.08em]";
 
 export function TaskStatusBadge({ status, label }: TaskStatusBadgeProps) {
     if (status === "completed") {
         return (
-            <span className={`${BASE} border-mint/30 bg-mint/10 text-mint`}>
+            <span className={`${BASE} border-[#22C55E]/30 bg-[#22C55E]/10 text-[#4ADE80]`}>
                 <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.75} />
                 {label}
             </span>
@@ -21,7 +21,7 @@ export function TaskStatusBadge({ status, label }: TaskStatusBadgeProps) {
 
     if (status === "in-progress") {
         return (
-            <span className={`${BASE} border-accent/30 bg-accent/10 text-accent`}>
+            <span className={`${BASE} border-flame/40 bg-flame/15 text-arch-soft`}>
                 <Clock className="h-3.5 w-3.5" strokeWidth={1.75} />
                 {label}
             </span>
@@ -29,7 +29,7 @@ export function TaskStatusBadge({ status, label }: TaskStatusBadgeProps) {
     }
 
     return (
-        <span className={`${BASE} border-hairline bg-surface-hover text-ink-muted`}>
+        <span className={`${BASE} border-white/15 bg-white/[0.06] text-night-muted`}>
             <FileCode2 className="h-3.5 w-3.5" strokeWidth={1.75} />
             {label}
         </span>

@@ -31,11 +31,15 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="vi" className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}>
+        <html
+            lang="vi"
+            data-scroll-behavior="smooth"
+            className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+        >
             <body className="min-h-screen bg-paper font-sans text-ink antialiased">
                 <MotionProvider>
                     {/* Desktop: floating pill navbar */}
-                    <div className="no-print fixed inset-x-0 top-0 z-50 mx-auto hidden max-w-5xl px-4 pt-4 lg:block print:hidden">
+                    <div className="no-print fixed inset-x-0 top-4 z-50 mx-auto hidden max-w-5xl px-4 lg:block print:hidden">
                         <FloatingNav />
                     </div>
                     {/* Mobile: compact pill + animated sheet */}

@@ -4,8 +4,16 @@ import { futureDirections, selfAssessmentRows, summarySkills } from "@/data/port
 const CARD = "print-card avoid-break rounded-3xl border border-hairline bg-white p-6";
 const H2 = "flex items-center gap-2 text-xl font-semibold tracking-tight text-ink md:text-2xl";
 
-/** Ba khối nội dung Tổng kết — dùng chung cho /summary và /print */
-export function SummarySections() {
+interface SummarySectionsProps {
+    /**
+     * Ẩn khối "Định hướng ứng dụng AI" khi trang chủ đã trình bày
+     * nội dung này ở mục Thông tin (tránh lặp nội dung trên cùng một trang).
+     */
+    showRoadmap?: boolean;
+}
+
+/** Ba khối nội dung Tổng kết — dùng chung cho /summary, /print và trang chủ */
+export function SummarySections({ showRoadmap = true }: SummarySectionsProps) {
     return (
         <div className="space-y-6">
             {/* Skills */}
@@ -70,25 +78,27 @@ export function SummarySections() {
             </section>
 
             {/* Future roadmap */}
-            <section className="space-y-4">
-                <h2 className={H2}>
-                    <Rocket className="h-5 w-5 text-flame" strokeWidth={1.75} />
-                    3. Định hướng ứng dụng AI & công nghệ số
-                </h2>
-                <div className="space-y-3">
-                    {futureDirections.map((item) => (
-                        <article key={item.horizon} className={CARD}>
-                            <p className="kicker">{item.horizon}</p>
-                            <h3 className="mt-1.5 text-base font-semibold text-ink">
-                                {item.title}
-                            </h3>
-                            <p className="print-muted mt-2 text-[15px] leading-relaxed text-ink-muted">
-                                {item.description}
-                            </p>
-                        </article>
-                    ))}
-                </div>
-            </section>
+            {showRoadmap && (
+                <section className="space-y-4">
+                    <h2 className={H2}>
+                        <Rocket className="h-5 w-5 text-flame" strokeWidth={1.75} />
+                        3. Định hướng ứng dụng AI & công nghệ số
+                    </h2>
+                    <div className="space-y-3">
+                        {futureDirections.map((item) => (
+                            <article key={item.horizon} className={CARD}>
+                                <p className="kicker">{item.horizon}</p>
+                                <h3 className="mt-1.5 text-base font-semibold text-ink">
+                                    {item.title}
+                                </h3>
+                                <p className="print-muted mt-2 text-[15px] leading-relaxed text-ink-muted">
+                                    {item.description}
+                                </p>
+                            </article>
+                        ))}
+                    </div>
+                </section>
+            )}
         </div>
     );
 }

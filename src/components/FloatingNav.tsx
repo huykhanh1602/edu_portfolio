@@ -1,64 +1,60 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { profileInfo } from "@/data/portfolio";
 import { PrintButton } from "@/components/PrintButton";
+import { SectionLink } from "@/components/SectionLink";
+import { useSectionNav } from "@/hooks/useSectionNav";
+import type { SectionId } from "@/lib/section-nav";
 
-const SPRING = { type: "spring", stiffness: 420, damping: 34 } as const;
+/** Spring hơi "nặng" để pill trượt êm, không nảy hay lệch layout */
+const SPRING = { type: "spring", stiffness: 380, damping: 32, mass: 0.8 } as const;
 
 interface NavItem {
-    href: string;
+    id: SectionId;
     label: string;
-    match: "home" | "tasks" | "summary" | "hash";
 }
 
 const LEFT_ITEMS: NavItem[] = [
-    { href: "/", label: "Trang chủ", match: "home" },
-    { href: "/#about", label: "Giới thiệu", match: "hash" },
+    { id: "trang-chu", label: "Trang chủ" },
+    { id: "thong-tin", label: "Thông tin" },
 ];
 
 const RIGHT_ITEMS: NavItem[] = [
-    { href: "/#tasks", label: "Nhiệm vụ", match: "tasks" },
-    { href: "/summary", label: "Tổng kết", match: "summary" },
+    { id: "nhiem-vu", label: "Nhiệm vụ" },
+    { id: "tong-ket", label: "Tổng kết" },
 ];
 
 export function FloatingNav() {
-    const pathname = usePathname();
-
-    const isActive = (item: NavItem) => {
-        switch (item.match) {
-            case "home":
-                return pathname === "/";
-            case "tasks":
-                return pathname.startsWith("/tasks");
-            case "summary":
-                return pathname.startsWith("/summary");
-            default:
-                return false;
-        }
-    };
+    const { activeId, isHome, goToSection } = useSectionNav();
 
     const renderItem = (item: NavItem) => {
-        const active = isActive(item);
+        const active = activeId === item.id;
         return (
             <Link
-                key={item.href}
-                href={item.href}
-                className="relative rounded-full px-3.5 py-2 text-sm transition-colors duration-150"
+                key={item.id}
+                href={`/#${item.id}`}
+                aria-current={active ? "location" : undefined}
+                onClick={(event) => {
+                    if (!isHome) return;
+                    event.preventDefault();
+                    goToSection(item.id);
+                }}
+                className="relative shrink-0 rounded-full px-3.5 py-2 text-sm whitespace-nowrap transition-colors duration-150"
             >
                 {active && (
                     <motion.span
-                        layoutId="active-pill"
+                        layoutId="desktop-nav-pill"
                         data-motion=""
                         className="absolute inset-0 rounded-full bg-flame"
                         transition={SPRING}
                     />
                 )}
+                {/* Font-weight giữ cố định để bề rộng nút không đổi → không jitter */}
                 <span
-                    className={`relative z-10 whitespace-nowrap ${
-                        active ? "font-medium text-white" : "text-night-muted hover:text-night-ink"
+                    className={`relative z-10 font-medium whitespace-nowrap transition-colors duration-150 ${
+                        active ? "text-white" : "text-night-muted hover:text-night-ink"
                     }`}
                 >
                     {item.label}
@@ -70,27 +66,35 @@ export function FloatingNav() {
     return (
         <nav
             aria-label="Điều hướng chính"
-            className="glass-pill grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-full px-3 py-2"
+            className="glass-pill grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-full px-3 py-2 whitespace-nowrap"
         >
             {/* Left cluster */}
             <div className="flex items-center gap-1 justify-self-start">
                 {LEFT_ITEMS.map(renderItem)}
             </div>
 
-            {/* Center logo */}
-            <Link href="/" className="group inline-flex items-center gap-2 rounded-full px-2 py-1">
+            {/* Center logo — bấm để cuộn về #trang-chu */}
+            <SectionLink
+                id="trang-chu"
+                className="group inline-flex shrink-0 items-center gap-2 rounded-full px-2 py-1"
+            >
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-flame font-mono text-xs font-bold tracking-tight text-white transition-colors duration-150 group-hover:bg-flame-strong">
                     {profileInfo.initials}
                 </span>
-                <span className="text-sm font-semibold tracking-tight text-night-ink">
+                <span className="text-sm font-semibold tracking-tight whitespace-nowrap text-night-ink">
                     {profileInfo.shortName}
                 </span>
-            </Link>
+            </SectionLink>
 
             {/* Right cluster */}
             <div className="flex items-center gap-1 justify-self-end">
                 {RIGHT_ITEMS.map(renderItem)}
-                <PrintButton variant="dark" href="/print" label="In" className="ml-1 px-3.5" />
+                <PrintButton
+                    variant="dark"
+                    href="/print"
+                    label="In"
+                    className="ml-1 shrink-0 px-3.5"
+                />
             </div>
         </nav>
     );

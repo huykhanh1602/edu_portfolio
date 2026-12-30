@@ -10,16 +10,24 @@ interface SummarySectionsProps {
      * nội dung này ở mục Thông tin (tránh lặp nội dung trên cùng một trang).
      */
     showRoadmap?: boolean;
+    /** Bố cục rộng (trang chủ — container max-w-6xl): lưới kỹ năng 4 cột */
+    wide?: boolean;
 }
 
 /** Ba khối nội dung Tổng kết — dùng chung cho /summary, /print và trang chủ */
-export function SummarySections({ showRoadmap = true }: SummarySectionsProps) {
+export function SummarySections({ showRoadmap = true, wide = false }: SummarySectionsProps) {
     return (
-        <div className="space-y-6">
+        <div className={wide ? "space-y-8" : "space-y-6"}>
             {/* Skills */}
             <section className="space-y-4">
                 <h2 className={H2}>1. Kỹ năng đạt được</h2>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div
+                    className={
+                        wide
+                            ? "grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+                            : "grid gap-4 sm:grid-cols-2"
+                    }
+                >
                     {summarySkills.map((skill) => (
                         <article key={skill.title} className={CARD}>
                             <div className="flex items-start justify-between gap-3">

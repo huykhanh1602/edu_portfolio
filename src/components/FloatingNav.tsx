@@ -89,12 +89,7 @@ export function FloatingNav() {
             {/* Right cluster */}
             <div className="flex items-center gap-1 justify-self-end">
                 {RIGHT_ITEMS.map(renderItem)}
-                <PrintButton
-                    variant="dark"
-                    href="/print"
-                    label="In"
-                    className="ml-1 shrink-0 px-3.5"
-                />
+                <PrintButton variant="dark" href="/print" label="In" className="ml-1 shrink-0" />
             </div>
         </nav>
     );

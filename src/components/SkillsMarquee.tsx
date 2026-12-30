@@ -13,7 +13,7 @@ export function SkillsMarquee() {
     return (
         <div
             aria-hidden
-            className="marquee-wrap print:hidden relative -mx-4 mt-14 -rotate-[1.5deg] overflow-hidden border-y border-flame/30 bg-flame py-3.5 md:-mx-6"
+            className="marquee-wrap print:hidden relative -mx-4 mt-14 w-[calc(100%+2rem)] -rotate-[1.5deg] overflow-hidden border-y border-flame/30 bg-flame py-3.5 md:-mx-6 md:w-[calc(100%+3rem)]"
         >
             <div className="marquee-track">
                 {items.map((item, index) => (

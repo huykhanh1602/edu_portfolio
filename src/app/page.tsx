@@ -9,6 +9,7 @@ import {
     profileInfo,
 } from "@/data/portfolio";
 import { tasks } from "@/data/tasks";
+import { Footer } from "@/components/Footer";
 import { PrintButton } from "@/components/PrintButton";
 import { SectionLink } from "@/components/SectionLink";
 import { SummarySections } from "@/components/SummarySections";
@@ -61,14 +62,14 @@ function HeadlineSpark() {
     );
 }
 
-/** Danh sách đánh số kiểu editorial, ngăn bằng đường kẻ mảnh */
-function IndexList({ label, items }: { label: string; items: string[] }) {
+/** Thẻ mục tiêu dạng card sáng, đánh số mono màu cam */
+function ObjectiveCard({ label, items }: { label: string; items: string[] }) {
     return (
-        <div>
+        <div className="rounded-3xl border border-hairline bg-paper-soft p-6">
             <p className="kicker">{label}</p>
-            <ol className="mt-3 border-t border-hairline">
+            <ol className="mt-4 space-y-4">
                 {items.map((item, index) => (
-                    <li key={item} className="flex gap-4 border-b border-hairline py-4">
+                    <li key={item} className="flex gap-3.5">
                         <span className="shrink-0 pt-0.5 font-mono text-xs text-flame tabular-nums">
                             {String(index + 1).padStart(2, "0")}
                         </span>
@@ -153,10 +154,10 @@ export default function HomePage() {
                             </dl>
                         </div>
 
-                        {/* Center: orange arch + dual glass CTA */}
+                        {/* Center: orange arch + single frosted CTA capsule */}
                         <div className="flex justify-center">
-                            <div className="relative w-[280px] max-w-full">
-                                <div className="relative aspect-[3/4] overflow-hidden rounded-t-full bg-gradient-to-b from-arch-soft via-arch to-flame">
+                            <div className="relative w-[300px] max-w-full sm:w-[320px]">
+                                <div className="relative aspect-[3/4] overflow-hidden rounded-t-full bg-gradient-to-b from-arch-soft via-arch to-flame shadow-[0_36px_70px_-40px_rgba(253,133,58,0.95)]">
                                     {avatarExists ? (
                                         // eslint-disable-next-line @next/next/no-img-element
                                         <img
@@ -176,16 +177,23 @@ export default function HomePage() {
                                     )}
                                 </div>
 
-                                {/* CTA cluster overlapping the arch base */}
-                                <div className="absolute inset-x-0 bottom-5 flex flex-wrap items-center justify-center gap-2 px-3">
-                                    <SectionLink
-                                        id="nhiem-vu"
-                                        className="inline-flex items-center gap-1.5 rounded-full bg-flame px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-flame-strong active:scale-[0.98]"
-                                    >
-                                        Xem 6 Nhiệm vụ
-                                        <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
-                                    </SectionLink>
-                                    <PrintButton variant="glass" href="/print" label="Xuất PDF" />
+                                {/* Một thanh capsule kính duy nhất — không bao giờ rớt dòng */}
+                                <div className="absolute inset-x-0 bottom-4 flex justify-center px-2">
+                                    <div className="flex flex-nowrap items-center gap-1.5 rounded-full border border-white/30 bg-night/30 p-1.5 whitespace-nowrap backdrop-blur-md">
+                                        <SectionLink
+                                            id="nhiem-vu"
+                                            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-flame px-4 py-2 text-sm font-semibold whitespace-nowrap text-white transition-colors duration-150 hover:bg-flame-strong active:scale-[0.98]"
+                                        >
+                                            Nhiệm vụ
+                                            <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
+                                        </SectionLink>
+                                        <PrintButton
+                                            variant="bare"
+                                            href="/print"
+                                            label="Xuất PDF"
+                                            className="shrink-0"
+                                        />
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -252,34 +260,42 @@ export default function HomePage() {
                         </div>
 
                         {/* Objectives, portfolio purpose & roadmap */}
-                        <div className="space-y-10">
-                            <IndexList label="Mục tiêu học tập" items={learningObjectives} />
-                            <IndexList label="Mục tiêu Portfolio" items={portfolioPurposes} />
+                        <div className="space-y-8">
+                            <div className="grid gap-5 md:grid-cols-2">
+                                <ObjectiveCard
+                                    label="Mục tiêu học tập"
+                                    items={learningObjectives}
+                                />
+                                <ObjectiveCard
+                                    label="Mục tiêu Portfolio"
+                                    items={portfolioPurposes}
+                                />
+                            </div>
 
                             <div>
                                 <p className="kicker">Định hướng phát triển</p>
-                                <ol className="mt-3 border-t border-hairline">
+                                <ol className="mt-6 grid gap-6 md:grid-cols-3 md:gap-0">
                                     {futureDirections.map((item, index) => (
                                         <li
                                             key={item.horizon}
-                                            className="grid gap-2 border-b border-hairline py-4 md:grid-cols-[190px_minmax(0,1fr)] md:gap-8"
+                                            className="relative border-t border-hairline pt-6 md:pr-8"
                                         >
-                                            <div>
-                                                <span className="font-mono text-[11px] tracking-[0.12em] text-flame tabular-nums">
-                                                    {String(index + 1).padStart(2, "0")}
-                                                </span>
-                                                <p className="mt-1 font-mono text-[11px] leading-relaxed tracking-[0.06em] text-ink-muted uppercase">
-                                                    {item.horizon}
-                                                </p>
-                                            </div>
-                                            <div>
-                                                <h4 className="text-base font-semibold text-ink">
-                                                    {item.title}
-                                                </h4>
-                                                <p className="mt-1.5 text-[15px] leading-relaxed text-ink-muted">
-                                                    {item.description}
-                                                </p>
-                                            </div>
+                                            <span
+                                                aria-hidden
+                                                className="pointer-events-none print:hidden absolute -top-[5px] left-0 h-2.5 w-2.5 rounded-full bg-flame ring-4 ring-paper"
+                                            />
+                                            <span className="font-mono text-[11px] tracking-[0.12em] text-flame tabular-nums">
+                                                {String(index + 1).padStart(2, "0")}
+                                            </span>
+                                            <p className="mt-1 font-mono text-[11px] leading-relaxed tracking-[0.06em] text-ink-muted uppercase">
+                                                {item.horizon}
+                                            </p>
+                                            <h4 className="mt-2 text-base font-semibold text-ink">
+                                                {item.title}
+                                            </h4>
+                                            <p className="mt-1.5 text-[15px] leading-relaxed text-ink-muted">
+                                                {item.description}
+                                            </p>
                                         </li>
                                     ))}
                                 </ol>
@@ -340,6 +356,10 @@ export default function HomePage() {
                     </div>
 
                     <TaskGallery />
+                </div>
+
+                {/* Dải băng cam tràn hết chiều rộng khối tối (ngoài container max-w-6xl) */}
+                <div className="relative -mb-8 md:-mb-10">
                     <SkillsMarquee />
                 </div>
             </section>
@@ -375,11 +395,13 @@ export default function HomePage() {
                     </p>
 
                     {/* Phần "Định hướng phát triển" đã trình bày ở mục Thông tin */}
-                    <div className="mt-10 max-w-3xl">
-                        <SummarySections showRoadmap={false} />
+                    <div className="mt-10">
+                        <SummarySections showRoadmap={false} wide />
                     </div>
                 </div>
             </section>
+
+            <Footer />
         </>
     );
 }

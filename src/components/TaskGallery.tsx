@@ -85,7 +85,7 @@ export function TaskGallery() {
                             >
                                 <Link
                                     href={`/tasks/${task.id}`}
-                                    className="glass-dark print-card avoid-break group flex h-full flex-col rounded-3xl p-6 transition-colors duration-200 hover:border-flame/60"
+                                    className="glass-dark print-card avoid-break group relative flex h-full min-h-[232px] flex-col rounded-3xl p-6 transition-[background-color,border-color] duration-200 hover:border-flame/60 hover:bg-white/[0.09]"
                                 >
                                     <div className="flex items-start justify-between gap-3">
                                         <span className="font-mono text-xs tracking-[0.12em] text-flame tabular-nums">
@@ -108,11 +108,14 @@ export function TaskGallery() {
                                     </p>
 
                                     <div className="mt-5 flex items-center justify-between gap-3">
-                                        <span className="rounded-full border border-white/15 px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-night-muted uppercase">
+                                        <span className="rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-night-muted uppercase">
                                             {isAi ? "AI" : "Kỹ năng số"}
                                         </span>
-                                        <span className="no-print flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-night-ink transition-colors duration-150 group-hover:border-flame/60 group-hover:bg-flame group-hover:text-white">
-                                            <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+                                        <span className="no-print flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-night-ink transition-colors duration-150 group-hover:border-flame group-hover:bg-flame group-hover:text-white">
+                                            <ArrowUpRight
+                                                className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                                strokeWidth={1.75}
+                                            />
                                         </span>
                                     </div>
                                 </Link>

@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
 @theme inline {
-    /* Light canvas — Hero & reading area */
-    --color-paper: #ffffff;
-    --color-paper-soft: #fafafa;
+    /* Warm ivory canvas — Hero & reading area */
+    --color-paper: #f8f6f2;
+    --color-paper-soft: #f0ece4;
     --color-ink: #171717;
     --color-ink-muted: #52525b;
-    --color-hairline: #e4e4e7;
+    --color-hairline: #e2ddd2;
+    /* Stronger warm border for secondary buttons on ivory */
+    --color-edge: #d8d1c4;
 
     /* Dark sections — floating navbar & task block */
     --color-night: #171717;
@@ -60,13 +62,13 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #d4d4d8;
+    background: #d9d2c5;
     border-radius: 9999px;
     border: 2px solid var(--color-paper-soft);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #a1a1aa;
+    background: #b3a996;
 }
 
 /* =========================================================
@@ -87,6 +89,7 @@ body {
         -webkit-backdrop-filter: blur(16px);
         backdrop-filter: blur(16px);
         border: 1px solid rgb(255 255 255 / 0.12);
+        box-shadow: 0 18px 44px -26px rgb(0 0 0 / 0.75);
     }
 
     /* kicker / label */
@@ -97,6 +100,33 @@ body {
         letter-spacing: 0.12em;
         text-transform: uppercase;
         color: var(--color-flame);
+    }
+
+    /* Warm ivory dotted canvas — keeps light sections from feeling empty */
+    .ivory-dots {
+        background-color: var(--color-paper);
+        background-image: radial-gradient(rgb(29 41 57 / 0.07) 1px, transparent 1px);
+        background-size: 18px 18px;
+    }
+
+    /* Warm diagonal ribbon texture + centre glow for dark blocks */
+    .dark-ribbons {
+        background-color: var(--color-night);
+        background-image:
+            radial-gradient(60% 55% at 18% 6%, rgb(253 133 58 / 0.18), transparent 62%),
+            radial-gradient(52% 48% at 86% 20%, rgb(253 133 58 / 0.12), transparent 68%),
+            repeating-linear-gradient(
+                112deg,
+                transparent 0 34px,
+                rgb(253 133 58 / 0.06) 34px 35px,
+                transparent 35px 72px
+            ),
+            repeating-linear-gradient(
+                68deg,
+                transparent 0 46px,
+                rgb(253 133 58 / 0.04) 46px 47px,
+                transparent 47px 96px
+            );
     }
 }
 
@@ -158,8 +188,16 @@ body {
     aside,
     .no-print,
     .print-hidden,
+    .print-deco,
     button {
         display: none !important;
+    }
+
+    /* Warm textures & dotted backdrops must never consume ink */
+    .ivory-dots,
+    .dark-ribbons {
+        background-color: transparent !important;
+        background-image: none !important;
     }
 
     /* Dark sections become white paper blocks */

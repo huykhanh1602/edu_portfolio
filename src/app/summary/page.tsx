@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, Award } from "lucide-react";
 import { profileInfo } from "@/data/portfolio";
 import { PrintButton } from "@/components/PrintButton";
+import { ReflectionQuotes } from "@/components/ReflectionQuotes";
 import { SummarySections } from "@/components/SummarySections";
 
 export const metadata: Metadata = {
@@ -56,6 +57,9 @@ export default function SummaryPage() {
             {/* Light reading column */}
             <div className="mx-auto mt-6 max-w-3xl px-4 sm:px-6">
                 <SummarySections />
+                <div className="mt-6">
+                    <ReflectionQuotes />
+                </div>
             </div>
         </div>
     );

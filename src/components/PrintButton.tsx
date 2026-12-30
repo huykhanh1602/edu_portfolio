@@ -27,10 +27,10 @@ export function PrintButton({
         variant === "dark"
             ? "border-white/15 bg-white/[0.06] text-night-ink hover:border-flame/60 hover:text-flame"
             : variant === "glass"
-              ? "border-white/40 bg-white/20 text-white backdrop-blur-md hover:border-white/70 hover:bg-white/30"
+              ? "border-white/40 bg-white/20 text-white shadow-[0_8px_22px_-12px_rgba(0,0,0,0.6)] backdrop-blur-md hover:border-white/70 hover:bg-white/30"
               : variant === "bare"
                 ? "border-transparent bg-transparent text-white hover:bg-white/15"
-                : "border-hairline bg-white text-ink hover:border-flame hover:text-flame";
+                : "border-edge bg-white/80 text-ink shadow-sm hover:border-flame hover:bg-white hover:text-flame";
 
     const iconColor = variant === "glass" || variant === "bare" ? "text-white" : "text-flame";
 

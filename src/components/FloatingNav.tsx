@@ -47,7 +47,7 @@ export function FloatingNav() {
                     <motion.span
                         layoutId="desktop-nav-pill"
                         data-motion=""
-                        className="absolute inset-0 rounded-full bg-flame"
+                        className="absolute inset-0 rounded-full bg-flame shadow-[0_6px_18px_-6px_rgba(253,133,58,0.6)] ring-1 ring-white/25 ring-inset"
                         transition={SPRING}
                     />
                 )}
@@ -78,7 +78,7 @@ export function FloatingNav() {
                 id="trang-chu"
                 className="group inline-flex shrink-0 items-center gap-2 rounded-full px-2 py-1"
             >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-flame font-mono text-xs font-bold tracking-tight text-white transition-colors duration-150 group-hover:bg-flame-strong">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-flame font-mono text-xs font-bold tracking-tight text-white shadow-[0_6px_20px_-6px_rgba(253,133,58,0.55)] ring-1 ring-white/25 ring-inset transition-colors duration-150 group-hover:bg-flame-strong">
                     {profileInfo.initials}
                 </span>
                 <span className="text-sm font-semibold tracking-tight whitespace-nowrap text-night-ink">

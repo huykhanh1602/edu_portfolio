@@ -14,7 +14,7 @@ const QUICK_LINKS: { id: SectionId; label: string }[] = [
 /** Footer tông tối, bo góc trên đồng bộ với FloatingNav & khối Nhiệm vụ */
 export function Footer() {
     return (
-        <footer className="night-section no-print print:hidden relative overflow-hidden rounded-t-[36px] bg-night px-4 pt-12 pb-8 text-night-ink md:rounded-t-[44px] md:px-6 md:pt-14">
+        <footer className="night-section dark-ribbons no-print print:hidden relative overflow-hidden rounded-t-[36px] px-4 pt-12 pb-8 text-night-ink md:rounded-t-[44px] md:px-6 md:pt-14">
             <div
                 aria-hidden
                 className="pointer-events-none print:hidden absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-flame/15 blur-3xl"
@@ -28,7 +28,7 @@ export function Footer() {
                             id="trang-chu"
                             className="group inline-flex items-center gap-2.5"
                         >
-                            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-flame font-mono text-xs font-bold tracking-tight text-white transition-colors duration-150 group-hover:bg-flame-strong">
+                            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-flame font-mono text-xs font-bold tracking-tight text-white shadow-[0_6px_20px_-6px_rgba(253,133,58,0.55)] ring-1 ring-white/25 ring-inset transition-colors duration-150 group-hover:bg-flame-strong">
                                 {profileInfo.initials}
                             </span>
                             <span className="flex flex-col leading-tight">

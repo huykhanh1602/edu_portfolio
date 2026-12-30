@@ -95,7 +95,7 @@ export default async function TaskPage({ params }: TaskPageProps) {
                     {prevTask ? (
                         <Link
                             href={`/tasks/${prevTask.id}`}
-                            className="flex items-center gap-3 rounded-2xl border border-hairline bg-white p-4 transition-colors duration-200 hover:border-flame/60"
+                            className="flex items-center gap-3 rounded-2xl border border-edge bg-white/80 p-4 shadow-sm transition-colors duration-200 hover:border-flame/60 hover:bg-white"
                         >
                             <ArrowLeft className="h-4 w-4 shrink-0 text-flame" strokeWidth={1.75} />
                             <div className="min-w-0">
@@ -110,7 +110,7 @@ export default async function TaskPage({ params }: TaskPageProps) {
                     ) : (
                         <Link
                             href="/"
-                            className="flex items-center gap-3 rounded-2xl border border-hairline bg-white p-4 transition-colors duration-200 hover:border-flame/60"
+                            className="flex items-center gap-3 rounded-2xl border border-edge bg-white/80 p-4 shadow-sm transition-colors duration-200 hover:border-flame/60 hover:bg-white"
                         >
                             <ArrowLeft className="h-4 w-4 shrink-0 text-flame" strokeWidth={1.75} />
                             <div className="min-w-0">
@@ -127,7 +127,7 @@ export default async function TaskPage({ params }: TaskPageProps) {
                     {nextTask ? (
                         <Link
                             href={`/tasks/${nextTask.id}`}
-                            className="flex items-center justify-end gap-3 rounded-2xl border border-hairline bg-white p-4 text-right transition-colors duration-200 hover:border-flame/60"
+                            className="flex items-center justify-end gap-3 rounded-2xl border border-edge bg-white/80 p-4 text-right shadow-sm transition-colors duration-200 hover:border-flame/60 hover:bg-white"
                         >
                             <div className="min-w-0">
                                 <p className="font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
@@ -145,7 +145,7 @@ export default async function TaskPage({ params }: TaskPageProps) {
                     ) : (
                         <Link
                             href="/summary"
-                            className="flex items-center justify-end gap-3 rounded-2xl border border-hairline bg-white p-4 text-right transition-colors duration-200 hover:border-[#22C55E]/60"
+                            className="flex items-center justify-end gap-3 rounded-2xl border border-edge bg-white/80 p-4 text-right shadow-sm transition-colors duration-200 hover:border-[#22C55E]/60 hover:bg-white"
                         >
                             <div className="min-w-0">
                                 <p className="font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">

@@ -4,6 +4,7 @@ import "./globals.css";
 import { FloatingNav } from "@/components/FloatingNav";
 import { MobileNav } from "@/components/MobileNav";
 import { MotionProvider } from "@/components/MotionProvider";
+import { profileInfo } from "@/data/portfolio";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
     subsets: ["vietnamese", "latin"],
@@ -20,9 +21,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-    title: "Portfolio môn học — Vũ Huy Khánh | Nhập môn Công nghệ số & AI (UET - VNU)",
-    description:
-        "Portfolio môn học Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo — Trường Đại học Công nghệ, ĐHQGHN (UET - VNU). Hệ thống 6 nhiệm vụ thực hành: quản lý dữ liệu số, tìm kiếm học thuật nâng cao và viết Prompt có cấu trúc.",
+    title: profileInfo.siteTitle,
+    description: profileInfo.siteDescription,
 };
 
 export default function RootLayout({

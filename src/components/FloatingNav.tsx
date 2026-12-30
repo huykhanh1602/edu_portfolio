@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
+import { profileInfo } from "@/data/portfolio";
 import { PrintButton } from "@/components/PrintButton";
 
 const SPRING = { type: "spring", stiffness: 420, damping: 34 } as const;
@@ -79,15 +80,17 @@ export function FloatingNav() {
             {/* Center logo */}
             <Link href="/" className="group inline-flex items-center gap-2 rounded-full px-2 py-1">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-flame font-mono text-xs font-bold tracking-tight text-white transition-colors duration-150 group-hover:bg-flame-strong">
-                    VK
+                    {profileInfo.initials}
                 </span>
-                <span className="text-sm font-semibold tracking-tight text-night-ink">Khánh</span>
+                <span className="text-sm font-semibold tracking-tight text-night-ink">
+                    {profileInfo.shortName}
+                </span>
             </Link>
 
             {/* Right cluster */}
             <div className="flex items-center gap-1 justify-self-end">
                 {RIGHT_ITEMS.map(renderItem)}
-                <PrintButton variant="dark" label="In" className="ml-1 px-3.5" />
+                <PrintButton variant="dark" href="/print" label="In" className="ml-1 px-3.5" />
             </div>
         </nav>
     );

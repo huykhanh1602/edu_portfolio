@@ -211,7 +211,6 @@ body {
     }
 
     /* Never split cards, figures, tables or code blocks across pages */
-    section,
     article,
     figure,
     table,
@@ -223,6 +222,12 @@ body {
     .avoid-break {
         break-inside: avoid !important;
         page-break-inside: avoid !important;
+    }
+
+    /* Full-document export (/print): each task starts on a new page */
+    .page-break {
+        break-before: page !important;
+        page-break-before: always !important;
     }
 
     .print-card,

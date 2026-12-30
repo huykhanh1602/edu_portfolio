@@ -44,7 +44,7 @@ function HeadlineSpark() {
 }
 
 export default function HomePage() {
-    const avatarExists = fs.existsSync(path.join(process.cwd(), "public", "images", "avatar.png"));
+    const avatarExists = fs.existsSync(path.join(process.cwd(), "public", profileInfo.avatarPath));
 
     const totalTasks = tasks.length;
     const completedTasks = tasks.filter((task) => task.status !== "template").length;
@@ -75,10 +75,10 @@ export default function HomePage() {
 
                     {/* Headline */}
                     <h1 className="mt-6 text-center text-4xl leading-[1.08] font-bold tracking-tight text-ink md:text-6xl">
-                        Mình là <span className="text-flame">Khánh,</span>
+                        Mình là <span className="text-flame">{profileInfo.shortName},</span>
                         <span className="mt-3 flex items-center justify-center gap-3 text-xl font-semibold tracking-tight text-ink md:text-3xl">
                             <HeadlineSpark />
-                            Sinh viên CNTT • UET
+                            {profileInfo.heroRole}
                         </span>
                     </h1>
 
@@ -123,17 +123,17 @@ export default function HomePage() {
                                     {avatarExists ? (
                                         // eslint-disable-next-line @next/next/no-img-element
                                         <img
-                                            src="/images/avatar.png"
+                                            src={profileInfo.avatarPath}
                                             alt={`Ảnh chân dung ${profileInfo.fullName}`}
                                             className="h-full w-full object-cover"
                                         />
                                     ) : (
                                         <div className="flex h-full w-full flex-col items-center justify-center gap-3 px-8 text-center">
                                             <span className="font-mono text-5xl font-bold text-white/95">
-                                                VK
+                                                {profileInfo.initials}
                                             </span>
                                             <span className="max-w-[170px] text-[11px] leading-relaxed text-white/80">
-                                                Ảnh chân dung: public/images/avatar.png
+                                                Ảnh chân dung: public{profileInfo.avatarPath}
                                             </span>
                                         </div>
                                     )}
@@ -148,7 +148,7 @@ export default function HomePage() {
                                         Xem 6 Nhiệm vụ
                                         <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
                                     </Link>
-                                    <PrintButton variant="glass" label="Xuất PDF" />
+                                    <PrintButton variant="glass" href="/print" label="Xuất PDF" />
                                 </div>
                             </div>
                         </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { BookOpen, Home, Info, Layers, Menu, X } from "lucide-react";
+import { profileInfo } from "@/data/portfolio";
 import { PrintButton } from "@/components/PrintButton";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -48,10 +49,10 @@ export function MobileNav() {
             <div className="glass-pill mx-auto flex max-w-xl items-center justify-between gap-2 rounded-full py-2 pr-2 pl-3">
                 <Link href="/" onClick={close} className="inline-flex items-center gap-2">
                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-flame font-mono text-xs font-bold text-white">
-                        VK
+                        {profileInfo.initials}
                     </span>
                     <span className="text-sm font-semibold tracking-tight text-night-ink">
-                        Khánh
+                        {profileInfo.shortName}
                     </span>
                 </Link>
 
@@ -122,8 +123,9 @@ export function MobileNav() {
                             <div className="border-t border-white/10 pt-3">
                                 <PrintButton
                                     variant="dark"
+                                    href="/print"
                                     className="w-full"
-                                    label="Xuất PDF (Ctrl + P)"
+                                    label="Xuất PDF toàn bộ"
                                 />
                             </div>
                         </div>

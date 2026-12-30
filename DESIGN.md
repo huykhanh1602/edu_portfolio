@@ -63,18 +63,21 @@
 
 ## 4. Signature UI
 
-1. **Floating Pill Navbar:** thanh `rounded-full` nền `#171717`, nổi phía trên (`fixed top-4`, `max-w-5xl mx-auto`), gồm link `Trang chủ / Giới thiệu / Nhiệm vụ / Tổng kết`, **logo cá nhân ở chính giữa** (vòng tròn cam `VK` + chữ `Khánh`), `PrintButton` gọn bên phải. Active state là thanh cam trượt bằng `layoutId="active-pill"`. Mobile: pill gọn + menu xổ bằng `AnimatePresence`.
-2. **Hero vòm cam:** pill `"Xin chào!"` + 3 nét tia cam vẽ tay (SVG stroke), headline 2 dòng (`Khánh,` tô cam), bố cục 3 cột: trích dẫn ngắn (trái) — **vòm bán nguyệt cam `rounded-t-full`** (giữa) — 5 sao cam + số lớn `X/6` (phải). Cụm **2 nút glassmorphism đè lên đáy vòm**: `Xem 6 Nhiệm vụ ↗` (nền cam) + `Xuất PDF` (trong suốt).
+1. **Floating Pill Navbar:** thanh `rounded-full` nền `#171717`, nổi phía trên (`fixed top-4`, `max-w-5xl mx-auto`), gồm link `Trang chủ / Giới thiệu / Nhiệm vụ / Tổng kết`, **logo cá nhân ở chính giữa** (vòng tròn cam chứa `profileInfo.initials` + `profileInfo.shortName`), nút `In` bên phải trỏ tới `/print`. Active state là thanh cam trượt bằng `layoutId="active-pill"`. Mobile: pill gọn + menu xổ bằng `AnimatePresence`.
+2. **Hero vòm cam:** pill `"Xin chào!"` + 3 nét tia cam vẽ tay (SVG stroke), headline 2 dòng (`profileInfo.shortName,` tô cam + `profileInfo.heroRole`), bố cục 3 cột: trích dẫn ngắn (trái) — **vòm bán nguyệt cam `rounded-t-full`** (giữa, avatar `profileInfo.avatarPath` hoặc chip `profileInfo.initials`) — 5 sao cam + số lớn `X/6` (phải). Cụm **2 nút glassmorphism đè lên đáy vòm**: `Xem 6 Nhiệm vụ ↗` (nền cam) + `Xuất PDF` (trỏ `/print`).
 3. **Dark Rounded Section:** khối `#171717` bo `rounded-t-[36px] md:rounded-t-[44px]`, có đường sóng SVG mảnh + glow cam mờ phía nền.
 4. **Capsule Filter:** nhóm nút `rounded-full` (_Tất cả / Kỹ năng số / Ứng dụng AI_), active trượt bằng `layoutId`; chuyển danh sách mượt.
 5. **Thẻ Nhiệm vụ Glassmorphism:** `rounded-3xl`, số mono `01`..`06` màu cam, tiêu đề, hairline `border-white/10`, tóm tắt ngắn, `TaskStatusBadge`, nút tròn `↗` (`ArrowUpRight`) góc dưới phải; hover sáng viền `flame/60`.
 6. **Skills Marquee:** dải băng cam nghiêng nhẹ (`-rotate-1`) chạy tên các kỹ năng số, dừng khi hover hoặc `prefers-reduced-motion`.
+7. **Khối nội dung bài tập (nền sáng):** card trắng `rounded-3xl` viền `hairline` trong cột đọc `max-w-3xl` — `codeBlocks` (mono + `CopyButton`), `tables` (bảng responsive), `promptComparison` (toggle Before/After), `mediaEmbeds` (`aspect-video` YouTube, link PDF/slide), `principles` (thẻ đánh số `01`..`07`).
+8. **Image Lightbox:** bấm ảnh minh chứng → modal `framer-motion` (nền `bg-black/85`, đóng bằng `X`, click nền hoặc `Escape`), luôn `print:hidden`; nếu file ảnh chưa có thì hiển thị placeholder dashed.
 
 ## 5. Bố cục
 
 - **Trang chủ (`/`):** Hero sáng (nền trắng) → Section Nhiệm vụ tối (bo góc trên) chứa: tiêu đề + mô tả, capsule filter, lưới `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5` 6 thẻ glass, dải marquee.
-- **Chi tiết Bài tập (`/tasks/[id]`):** header tối bo `rounded-3xl` (số bài + category + trạng thái + tiêu đề + tóm tắt) → **vùng đọc sáng `max-w-3xl mx-auto`** với card trắng viền hairline.
+- **Chi tiết Bài tập (`/tasks/[id]`):** header tối bo `rounded-3xl` (số bài + category + trạng thái + tiêu đề + tóm tắt) → **vùng đọc sáng `max-w-3xl mx-auto`** với card trắng viền hairline, kết thúc bằng thanh **Bài trước / Bài tiếp theo**.
 - **Tổng kết (`/summary`):** cùng công thức: header tối → card trắng cho kỹ năng, bảng tự đánh giá, định hướng.
+- **Bản in trọn bộ (`/print`):** 1 trang liên tục (bìa + mục lục → Bài 1..6 → Tổng kết), mỗi bài bắt đầu trang mới bằng `.page-break` (`break-before: page`) để `Ctrl + P` ra **1 file PDF duy nhất**; thanh banner trên cùng `print:hidden` (quay lại `/`, nút `Xuất PDF / In (A4)`).
 - **Bo góc:** section tối `36–44px`, card lớn `rounded-3xl` (24px), card con `rounded-2xl`, nút/badge `rounded-full` hoặc `rounded-md` (6px) cho tag.
 - **Padding:** card chuẩn `p-6`; khoảng cách lưới `gap-5`.
 

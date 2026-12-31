@@ -1,7 +1,7 @@
 import { CheckCircle2, ClipboardCheck, Rocket } from "lucide-react";
 import { futureDirections, selfAssessmentRows, summarySkills } from "@/data/portfolio";
 
-const CARD = "print-card avoid-break rounded-3xl border border-hairline bg-white p-6";
+const CARD = "print-card avoid-break rounded-lg border border-hairline bg-white p-6";
 const H2 = "flex items-center gap-2 text-xl font-semibold tracking-tight text-ink md:text-2xl";
 
 interface SummarySectionsProps {
@@ -28,15 +28,28 @@ export function SummarySections({ showRoadmap = true, wide = false }: SummarySec
                             : "grid gap-4 sm:grid-cols-2"
                     }
                 >
-                    {summarySkills.map((skill) => (
-                        <article key={skill.title} className={CARD}>
-                            <div className="flex items-start justify-between gap-3">
-                                <h3 className="text-base font-semibold text-ink">{skill.title}</h3>
-                                <span className="print-badge shrink-0 rounded-full border border-flame/30 bg-flame/10 px-2.5 py-0.5 font-mono text-[10px] font-medium tracking-[0.08em] text-flame">
-                                    {skill.level}
-                                </span>
-                            </div>
-                            <p className="print-muted mt-2 text-[15px] leading-relaxed text-ink-muted">
+                    {summarySkills.map((skill, index) => (
+                        <article
+                            key={skill.title}
+                            className={`print-card avoid-break relative overflow-hidden rounded-lg border border-hairline p-5 ${
+                                index % 2 === 0 ? "bg-white" : "bg-paper-soft"
+                            }`}
+                        >
+                            {/* Số thứ tự mono lớn mờ — nhịp editorial cho 4 thẻ */}
+                            <span
+                                aria-hidden
+                                className="pointer-events-none print:hidden absolute -top-3 right-2 font-mono text-6xl leading-none font-bold text-ink/[0.06] tabular-nums select-none"
+                            >
+                                {String(index + 1).padStart(2, "0")}
+                            </span>
+                            {/* Badge trạng thái luôn nằm trên tiêu đề, không chen ngang */}
+                            <span className="print-badge relative inline-flex w-fit items-center rounded-sm border border-flame/30 bg-flame/10 px-2 py-0.5 font-mono text-[10px] font-medium tracking-[0.08em] text-flame">
+                                {skill.level}
+                            </span>
+                            <h3 className="relative mt-3 text-base leading-snug font-semibold text-ink">
+                                {skill.title}
+                            </h3>
+                            <p className="print-muted relative mt-2 text-[15px] leading-relaxed text-ink-muted">
                                 {skill.description}
                             </p>
                         </article>

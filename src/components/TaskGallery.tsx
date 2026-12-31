@@ -213,8 +213,9 @@ export function TaskGallery() {
                                     className="glass-dark print-card avoid-break group relative flex h-full min-h-[356px] flex-col rounded-3xl p-5 transition-[background-color,border-color,box-shadow] duration-200 hover:border-flame/60 hover:bg-white/[0.09] hover:shadow-[0_26px_54px_-34px_rgba(253,133,58,0.55)]"
                                 >
                                     <div className="flex items-start justify-between gap-3">
-                                        <span className="font-mono text-xs tracking-[0.12em] text-flame tabular-nums">
-                                            {String(task.number).padStart(2, "0")}
+                                        {/* Sticker số hiệu nhỏ kiểu băng dán */}
+                                        <span className="inline-flex shrink-0 items-center border-b border-flame/50 pb-0.5 font-mono text-[11px] tracking-[0.14em] text-flame tabular-nums">
+                                            TASK-{String(task.number).padStart(2, "0")}
                                         </span>
                                         <TaskStatusBadge
                                             status={task.status}
@@ -242,14 +243,10 @@ export function TaskGallery() {
                                         />
                                         <div className="absolute inset-x-0 top-5 bottom-0 overflow-hidden rounded-2xl border border-hairline bg-paper p-3.5 shadow-[0_-12px_32px_-24px_rgba(0,0,0,0.9)]">
                                             <div className="flex items-start justify-between gap-2">
-                                                <div>
-                                                    <p className="font-mono text-2xl leading-none font-bold tracking-tight text-ink tabular-nums">
-                                                        {String(task.number).padStart(2, "0")}
-                                                    </p>
-                                                    <p className="mt-1 max-w-[150px] truncate font-mono text-[9px] tracking-[0.12em] text-ink-muted uppercase">
-                                                        {task.category}
-                                                    </p>
-                                                </div>
+                                                {/* Tiêu đề phụ xuống dòng tự nhiên — không cắt dấu ... */}
+                                                <p className="max-w-[150px] font-mono text-[10px] leading-[1.45] tracking-[0.1em] text-ink uppercase">
+                                                    {task.category}
+                                                </p>
                                                 <span className="shrink-0 rounded-full border border-hairline bg-paper-soft px-2 py-0.5 font-mono text-[9px] tracking-[0.08em] text-ink-muted uppercase">
                                                     {isAi ? "AI" : "Kỹ năng số"}
                                                 </span>
@@ -257,6 +254,32 @@ export function TaskGallery() {
                                             <div className="mt-2.5 max-w-[72%]">
                                                 <PreviewSkeleton number={task.number} />
                                             </div>
+                                            {/* Vạch chéo /// viết tay ở góc trống bên phải */}
+                                            <svg
+                                                aria-hidden
+                                                viewBox="0 0 40 18"
+                                                fill="none"
+                                                className="pointer-events-none print:hidden absolute top-9 right-3.5 h-4 w-9 opacity-60"
+                                            >
+                                                <path
+                                                    d="M6 15 L12 3"
+                                                    stroke="#FD853A"
+                                                    strokeWidth="1.4"
+                                                    strokeLinecap="round"
+                                                />
+                                                <path
+                                                    d="M14 15 L20 3"
+                                                    stroke="#FD853A"
+                                                    strokeWidth="1.4"
+                                                    strokeLinecap="round"
+                                                />
+                                                <path
+                                                    d="M22 15 L28 3"
+                                                    stroke="#FD853A"
+                                                    strokeWidth="1.4"
+                                                    strokeLinecap="round"
+                                                />
+                                            </svg>
                                         </div>
                                     </div>
 
